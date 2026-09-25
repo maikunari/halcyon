@@ -7,7 +7,7 @@
 // The document state lives here: { doc, text, layout, cursor, bellLine, busy }. Since M4 `doc` is
 // a real document from store.js (id, title, text) and `load(doc)` is how a sheet is opened;
 // `onChange` is the seam autosave hangs on.
-import { COLS, BELL_COL, LPP, TAB } from './config.js';
+import { COLS, BELL_COL, LPP, TAB, DEFAULT_COLOUR } from './config.js';
 import { layout } from './layout.js';
 import { keyEl, pressKey, fireBar, vibrate, spinSpools, moveCarriage, movePaper, leverPull, bump } from './machine.js';
 import { S } from './sound.js';
@@ -32,10 +32,12 @@ const retCount = col => Math.max(3, Math.round(col / 5));
  * @param {(state: object) => void} [opts.onChange] fired after every render (M4 autosave, M5 stats)
  * @param {() => void} [opts.onUserInput] fired before a human's op, never before the demo's
  */
-export function createTypist({ capture, sheet, onChange, onUserInput, bell = true } = {}) {
+export function createTypist({ capture, sheet, onChange, onUserInput, bell = true, ribbon: initRibbon = DEFAULT_COLOUR } = {}) {
   const state = {
     doc: { id: SCRATCH_ID, text: '' },
     text: '',
+    colours: [],
+    ribbon: initRibbon,
     layout: layout('', COLS),
     cursor: { line: 0, col: 0 },
     bellLine: -1,
@@ -99,9 +101,12 @@ export function createTypist({ capture, sheet, onChange, onUserInput, bell = tru
     const before = { line: state.cursor.line, col: state.cursor.col };
     const beforePage = pageOf(before.line);
 
-    if (op.type === 'text' || op.type === 'paste') state.text += data;
-    else if (op.type === 'newline') state.text += '\n';
-    else if (op.type === 'backspace') { if (!state.text.length) return; state.text = state.text.slice(0, -1); }
+    if (op.type === 'text' || op.type === 'paste') {
+      state.text += data;
+      for (let i = 0; i < data.length; i++) state.colours.push(state.ribbon);
+    }
+    else if (op.type === 'newline') { state.text += '\n'; state.colours.push(state.ribbon); }
+    else if (op.type === 'backspace') { if (!state.text.length) return; state.text = state.text.slice(0, -1); state.colours.pop(); }
     else return;
 
     state.layout = layout(state.text, COLS);
@@ -137,6 +142,10 @@ export function createTypist({ capture, sheet, onChange, onUserInput, bell = tru
   function load(doc, { feed = true } = {}) {
     state.doc = doc || { id: SCRATCH_ID, text: '' };
     state.text = state.doc.text || '';
+    // Backward compat: documents saved before the ribbon feature have no colours array.
+    state.colours = (Array.isArray(state.doc.colours) && state.doc.colours.length === state.text.length)
+      ? state.doc.colours.slice()
+      : Array(state.text.length).fill(DEFAULT_COLOUR);
     state.layout = layout(state.text, COLS);
     state.cursor = state.layout.cursor;
     state.bellLine = state.cursor.line;      // no bell for a margin already passed
@@ -151,6 +160,7 @@ export function createTypist({ capture, sheet, onChange, onUserInput, bell = tru
   function reset() {
     if (state.doc) state.doc.text = '';
     state.text = '';
+    state.colours = [];
     state.layout = layout('', COLS);
     state.cursor = state.layout.cursor;
     state.bellLine = -1;
@@ -193,8 +203,20 @@ export function createTypist({ capture, sheet, onChange, onUserInput, bell = tru
     capture.addEventListener('keydown', e => {
       if (e.key === 'Tab') { e.preventDefault(); apply({ type: 'text', data: TAB }, { user: true }); }
       else if (e.key === 'Shift') pressKey(keyEl.shift, 160);
+      else if (e.ctrlKey && e.key === ',') { e.preventDefault(); toggleRibbon(); }
     });
   }
 
-  return { state, apply, load, reset, focus, keyFor };
+  /** Set the ribbon colour for the next keystrokes and sync the doc. */
+  function setRibbon(colour) {
+    state.ribbon = colour;
+  }
+
+  /** Toggle the ribbon between black and red. */
+  function toggleRibbon() {
+    state.ribbon = state.ribbon === 'red' ? 'black' : 'red';
+    return state.ribbon;
+  }
+
+  return { state, apply, load, reset, focus, keyFor, setRibbon, toggleRibbon };
 }

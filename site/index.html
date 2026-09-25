@@ -24,18 +24,19 @@
   <h1 id="brand">HALCYON Nº 4</h1>
   <button id="doctitle" title="Rename this sheet">Untitled sheet</button>
   <p>A portable typewriter, a late Wednesday, and a letter that has waited long enough.</p>
-  <div id="hint">Your turn. Type anything — Enter returns the carriage, Backspace takes a letter back.</div>
+  <div id="hint">Your turn. Type anything — Enter returns the carriage, Backspace takes a letter back. Ctrl+, toggles the ribbon.</div>
 </header>
 <div class="ctl">
   <div class="ctl-row" id="picks"></div>
   <div class="ctl-row">
     <button id="sheets" aria-haspopup="dialog">Folio</button>
     <button id="new">New sheet</button>
+    <button id="ribbon">Ribbon: Black</button>
     <button id="snd">Sound: off</button>
     <button id="pull">Pull the sheet ↑</button>
   </div>
 </div>
-<div id="read"><div class="holder" id="holder"></div><button id="fresh">Roll in a fresh sheet</button></div>
+<div id="read"><div class="holder" id="holder"></div><div class="read-acts"><button id="putback">Put back in the typewriter</button><button id="read-close">Close</button></div></div>
 
 <aside id="folio" aria-label="Your sheets" aria-hidden="true" tabindex="-1">
   <div class="folio-top">

@@ -208,3 +208,38 @@ test('the memory shim behaves like Storage for the calls the store makes', () =>
   m.clear();
   assert.equal(m.length, 0);
 });
+
+test('a new document has a colours array filled with the default', () => {
+  const { store } = fresh();
+  const doc = store.createDoc({ text: 'Hello' });
+  assert.deepEqual(doc.colours, ['black', 'black', 'black', 'black', 'black']);
+  const back = store.getDoc(doc.id);
+  assert.deepEqual(back.colours, doc.colours);
+});
+
+test('colours round-trip through save and reload with mixed ink', () => {
+  const { store } = fresh();
+  const doc = store.createDoc({ text: 'AB' });
+  doc.colours = ['red', 'black'];
+  store.saveDoc(doc);
+  const back = store.getDoc(doc.id);
+  assert.deepEqual(back.colours, ['red', 'black']);
+  assert.equal(back.text, 'AB');
+});
+
+test('a document saved before the ribbon feature gets black for every character', () => {
+  const storage = memoryStorage();
+  // Simulate an old doc without colours
+  storage.setItem('halcyon:v1:doc:old', JSON.stringify({ id: 'old', text: 'Hi', title: 'Old', titleAuto: true, created: 1, updated: 1 }));
+  storage.setItem('halcyon:v1:index', JSON.stringify({ docs: [{ id: 'old', title: 'Old', updated: 1, words: 1 }], currentId: 'old' }));
+  const store = createStore(storage);
+  const doc = store.getDoc('old');
+  assert.deepEqual(doc.colours, ['black', 'black']);
+});
+
+test('settings default the ribbon to black and remember a change', () => {
+  const { store } = fresh();
+  assert.equal(store.getSettings().ribbon, 'black');
+  store.saveSettings({ ribbon: 'red' });
+  assert.equal(store.getSettings().ribbon, 'red');
+});

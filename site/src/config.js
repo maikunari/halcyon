@@ -11,3 +11,5 @@ export const TEXT_TOP = 92;      // px, first baseline box inside sheet
 export const TAB = '     ';      // Tab inserts 5 spaces
 export const SAVE_DEBOUNCE_MS = 400;
 export const KEY_PREFIX = 'halcyon:v1:';
+export const DEFAULT_COLOUR = 'black';
+export const RED_INK = '#9c1c22';   // period-appropriate ribbon red, matches the vibrator
