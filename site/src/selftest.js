@@ -1,4 +1,4 @@
-// ?selftest=1: the browser-side assertions `npm run smoke` reads out of the DOM (plan §8 M3/M4).
+// ?selftest=1: the browser-side assertions `npm run smoke` reads out of the DOM (plan §8 M3/M4/M10).
 // Dynamically imported by main.js, so a normal load never pays for it.
 //
 // Every step types through typist.apply — the same door a keystroke uses — and waits 50 ms so
@@ -12,8 +12,8 @@ const eq = (actual, expected, what) => {
   if (actual !== expected) throw new Error(`${what}: expected ${expected}, got ${actual}`);
 };
 
-/** @param {{typist: object, store: object, openDoc: Function, save: Function, deleteDoc: Function}} deps */
-export async function run({ typist, store, openDoc, save, deleteDoc }) {
+/** @param {{typist: object, store: object, openDoc: Function, save: Function, deleteDoc: Function, setMachine: Function, setDesk: Function}} deps */
+export async function run({ typist, store, openDoc, save, deleteDoc, setMachine, setDesk }) {
   const root = document.documentElement;
   const txt = document.getElementById('txt');
   const glyphs = () => txt.querySelectorAll('i').length;
@@ -77,6 +77,45 @@ export async function run({ typist, store, openDoc, save, deleteDoc }) {
       if (!typist.state.doc || typist.state.doc.id === gone) throw new Error('another sheet should be on the machine');
       save();
       eq(store.getDoc(gone), null, 'a pending autosave cannot write the thrown-away sheet back');
+    }],
+
+    // M10: the two pickers. A machine swap rebuilds the machine around the same sheet; a desk
+    // swap only changes the photograph behind it. Neither may touch the document or the cursor.
+    ['machines', async () => {
+      const text = typist.state.text, cursor = { ...typist.state.cursor }, doc = typist.state.doc.id;
+      const stage = document.getElementById('stage');
+      eq(stage.querySelectorAll('.element').length, 0, 'the boot machine (Halcyon) is a typebar machine');
+      for (const id of ['orbit', 'wayfarer', 'halcyon']) {
+        await setMachine(id);
+        eq(typist.state.text, text, `the text survives the swap to ${id}`);
+        eq(typist.state.doc.id, doc, `the document survives the swap to ${id}`);
+        eq(typist.state.cursor.line, cursor.line, `the cursor line survives the swap to ${id}`);
+        eq(typist.state.cursor.col, cursor.col, `the cursor column survives the swap to ${id}`);
+        eq(document.querySelectorAll('#txt i').length, glyphs(), `the page survives the swap to ${id}`);
+        eq(stage.querySelectorAll('.element').length, id === 'orbit' ? 1 : 0, `.element exists only on the element machine (${id})`);
+        eq(store.getSettings().machine, id, `the pick is remembered (${id})`);
+      }
+    }],
+
+    ['desks', async () => {
+      const text = typist.state.text;
+      const plates = [...document.querySelectorAll('#desk .plate')];
+      eq(plates.length, 2, 'the desk cross-fades between two plates');
+      // The photograph is preloaded before the fade, so the plate can lag a frame or two behind setDesk.
+      const showing = async id => {
+        for (let i = 0; i < 20; i++) {
+          const on = plates.filter(p => p.classList.contains('on'));
+          if (on.length === 1 && on[0].style.backgroundImage.includes(`${id}.webp`)) return on[0];
+          await wait(50);
+        }
+        throw new Error(`the ${id} photograph never appeared`);
+      };
+      for (const id of ['mahogany', 'teak', 'walnut']) {
+        setDesk(id);
+        await showing(id);
+        eq(store.getSettings().desk, id, `the desk pick is remembered (${id})`);
+        eq(typist.state.text, text, `the desk swap leaves the document alone (${id})`);
+      }
     }],
   ];
 

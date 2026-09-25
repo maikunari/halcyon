@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { MACHINES, DEFAULT_MACHINE } from '../site/art/machines/index.js';
+import { DESKS, DEFAULT_DESK } from '../site/art/desks/index.js';
 import { CW } from '../site/src/config.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,6 +21,17 @@ test('the index lists every machine once and defaults to the Halcyon', () => {
   assert.equal(new Set(MACHINES.map(m => m.id)).size, MACHINES.length);
   assert.ok(MACHINES.some(m => m.id === DEFAULT_MACHINE));
   assert.equal(DEFAULT_MACHINE, 'halcyon');
+});
+
+test('the desk index lists all three desks, defaults to the walnut, and every image is there', () => {
+  assert.deepEqual(DESKS.map(d => d.id), ['walnut', 'mahogany', 'teak']);
+  assert.equal(new Set(DESKS.map(d => d.id)).size, DESKS.length);
+  assert.ok(DESKS.some(d => d.id === DEFAULT_DESK));
+  assert.equal(DEFAULT_DESK, 'walnut');
+  for (const d of DESKS) {
+    assert.ok(d.name, `${d.id} has a name for the picker`);
+    assert.ok(existsSync(join(artRoot, 'desks', `${d.id}.webp`)), `art/desks/${d.id}.webp is missing`);
+  }
 });
 
 for (const entry of MACHINES) {
@@ -44,7 +56,7 @@ for (const entry of MACHINES) {
     assert.ok(boxOk(M.ART.body.box));
   });
 
-  test(`${entry.id}: every referenced file exists as final art or as a placeholder`, () => {
+  test(`${entry.id}: every referenced file exists as final art (not as a placeholder)`, () => {
     const names = [
       ...Object.values(M.ART).map(a => a.src),
       M.SPOOL && M.SPOOL.src,
@@ -52,9 +64,8 @@ for (const entry of MACHINES) {
       M.KEYCAP.src, M.KEYCAP.wideSrc, M.EMBLEM.src,
     ].filter(Boolean);
     for (const name of new Set(names)) {
-      const final = existsSync(join(artRoot, 'machines', entry.id, name));
-      const placeholder = existsSync(join(artRoot, 'placeholder', name));
-      assert.ok(final || placeholder, `${name} is missing (art/machines/${entry.id}/ and art/placeholder/)`);
+      assert.ok(existsSync(join(artRoot, 'machines', entry.id, name)),
+        `${name} is missing from art/machines/${entry.id}/ (the placeholder set is only a fallback)`);
     }
   });
 

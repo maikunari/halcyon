@@ -138,14 +138,28 @@ test('a full storage is reported, never thrown', () => {
 test('settings start at the documented defaults and merge partial writes', () => {
   const { store, storage } = fresh();
   assert.deepEqual(store.getSettings(), DEFAULT_SETTINGS);
+  assert.equal(store.getSettings().machine, 'halcyon', 'the default machine is the Halcyon');
+  assert.equal(store.getSettings().desk, 'walnut', 'the default desk is the walnut');
 
   assert.deepEqual(store.saveSettings({ sound: false }), { ...DEFAULT_SETTINGS, sound: false });
   assert.equal(store.getSettings().sound, false);
   assert.equal(store.getSettings().volume, 0.7, 'an untouched setting keeps its default');
+  assert.equal(store.getSettings().machine, 'halcyon', 'picking one thing keeps the machine pick');
 
   const next = store.saveSettings({ volume: 0.2, seenDemo: true });
   assert.deepEqual(next, { ...DEFAULT_SETTINGS, sound: false, volume: 0.2, seenDemo: true });
   assert.equal(JSON.parse(storage.getItem(SETTINGS_KEY)).volume, 0.2);
+
+  // the two picker choices are independent and both stick (art study §5.3)
+  store.saveSettings({ machine: 'orbit' });
+  store.saveSettings({ desk: 'teak' });
+  assert.equal(store.getSettings().machine, 'orbit');
+  assert.equal(store.getSettings().desk, 'teak');
+
+  // a settings blob written before the pickers existed keeps the defaults for both
+  storage.setItem(SETTINGS_KEY, JSON.stringify({ sound: true, volume: 0.7, bell: true, motion: 'system', seenDemo: false }));
+  assert.equal(store.getSettings().machine, 'halcyon');
+  assert.equal(store.getSettings().desk, 'walnut');
 
   // a corrupt settings blob falls back to the defaults rather than throwing
   storage.setItem(SETTINGS_KEY, '{not json');

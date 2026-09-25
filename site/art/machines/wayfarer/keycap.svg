@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="73.707" height="74.187" fill="none" viewBox="3.147 0.4 73.707 74.187">
+<!-- SVG created with Arrow, by QuiverAI (https://quiver.ai) -->
+  <defs>
+    <radialGradient id="paint0_radial_3106_49603" cx="0" cy="0" r="1" gradientTransform="translate(40 37.75) rotate(-90) scale(37.33 36.85)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#858380" offset="0" />
+      <stop stop-color="#252424" offset=".7552" />
+      <stop stop-color="#363331" offset="1" />
+    </radialGradient>
+    <linearGradient id="paint1_linear_3106_49603" x1="40.06" x2="40.06" y1=".4209" y2="73.53" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#272626" offset="0" />
+      <stop stop-color="#787F86" offset=".2031" />
+      <stop stop-color="#121212" offset=".5104" />
+      <stop stop-color="#1B1A1A" offset=".8542" />
+      <stop stop-color="#393634" offset="1" />
+    </linearGradient>
+    <linearGradient id="paint2_linear_3106_49603" x1="23.13" x2="57.73" y1="7.956" y2="64.32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF9" offset="0" />
+      <stop stop-color="#8D8077" offset=".1146" />
+      <stop stop-color="#BFB5AE" offset=".3438" />
+      <stop stop-color="#FFF5DC" offset=".4844" />
+      <stop stop-color="#5D524D" offset=".6094" />
+      <stop stop-color="#C6BCB4" offset=".7292" />
+      <stop stop-color="#A0958E" offset=".8646" />
+      <stop stop-color="#F9F6F4" offset="1" />
+    </linearGradient>
+    <linearGradient id="paint5_linear_3106_49603" x1="26.19" x2="30.88" y1="14.45" y2="20.03" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCFAF8" offset="0" />
+      <stop stop-color="#1D1A19" stop-opacity="0" offset="1" />
+    </linearGradient>
+    <radialGradient id="paint6_radial_3106_49603" cx="0" cy="0" r="1" gradientTransform="translate(58.4 51.35) rotate(44.12) scale(2.363 9.283)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#747177" offset="0" />
+      <stop stop-color="#38353A" offset="1" />
+    </radialGradient>
+  </defs>
+  <circle cx="40" cy="37.75" r="36.83" fill="url(#paint0_radial_3106_49603)" />
+  <circle cx="40.06" cy="36.97" r="36.55" fill="url(#paint1_linear_3106_49603)" />
+  <circle cx="39.74" cy="36.54" r="32.86" fill="#171616" />
+  <path d="m72.82 36.54c0 18.34-14.66 32.43-33.08 32.43s-32.77-14.09-32.77-32.43c0-19.15 15.32-33.07 33.12-33.07 17.56 0 32.73 14.18 32.73 33.07z" fill="url(#paint2_linear_3106_49603)" />
+  <path d="m70.3 36.54c0 17.81-14.27 31.57-30.69 31.57s-30.04-13.55-30.04-31.57c0-17.93 14.29-30.79 30.17-30.79 16.24 0 30.56 12.86 30.56 30.79z" stroke="#897C73" stroke-width=".4324" />
+  <circle cx="39.74" cy="36.54" r="29.61" fill="#0E0E0E" stroke="#877769" stroke-width=".4324" />
+  <circle cx="39.74" cy="36.54" r="28.2" stroke="#0C0C0C" stroke-width=".8649" />
+  <path d="m39.74 7.41c-16 0-28.97 12.76-28.97 29.13s12.61 29.13 28.97 29.13c15.96 0 29.39-12.93 29.39-29.13 0-16.82-13.29-29.13-29.39-29.13z" stroke="#594D45" stroke-width=".3462" />
+  <path d="m35.74 11.35c-1.47-1.11-9.31 0.16-15.5 6.94-5.55 6.08-6.25 11.93-5.02 12.33 1.26 0.4 3.91-4.67 10.38-10.48 5.66-5.07 11.38-7.52 10.14-8.79z" fill="url(#paint5_linear_3106_49603)" />
+  <path d="m63.92 43.94c-0.7-0.53-2.4 3.19-6.35 7.67-3.38 3.86-6 6.25-5.38 7.07 0.54 0.72 4.47-1.49 8.25-6.29 3.5-4.43 4.14-7.96 3.48-8.45z" fill="url(#paint6_radial_3106_49603)" />
+  <path d="m9.33 36.42c0-12.56 6.2-20.65 10.17-24.1" stroke="#fff" stroke-width=".2162" />
+  <path d="m9.68 36.75c0 9.01 3.88 16.74 9.46 22.01 5.51 5.18 13.08 8.08 20.57 8.08 17.04 0 30.59-13.35 30.59-30.09" stroke="#F2E7DE" stroke-width=".3243" />
+  <path d="m34.92 68.82c5.44 0.82 10.63 0.23 15.27-1.3 11.76-3.87 20.25-14.26 22.04-25.76" stroke="#7D6E63" stroke-width=".3704" />
+</svg>

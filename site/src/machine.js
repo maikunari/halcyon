@@ -91,6 +91,10 @@ export function buildMachine(stageEl, manifest) {
   for (const el of [...stage.children]) if (el !== car) el.remove();
   Object.assign(car.style, { left: M.CARRIAGE.x + 'px', top: M.CARRIAGE.y + 'px',
     width: M.CARRIAGE.w + 'px', height: M.CARRIAGE.h + 'px' });
+  // A fresh machine starts at rest: the carriage transform belongs to the machine that was just
+  // torn down (an element machine never moves it, so it would otherwise keep the last machine's
+  // offset). setMachine puts it back at the cursor straight after.
+  car.style.transform = '';
 
   const A = M.ART;
   // inside the carriage, back to front: lever, platen, sheet (#clip), paper bail

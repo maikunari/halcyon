@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="24" fill="none" viewBox="0 32.867 85 9.463" preserveAspectRatio="none">
+<!-- SVG created with Arrow, by QuiverAI (https://quiver.ai) -->
+  <defs>
+    <filter id="filter0_d_3617_13511" x="18.24" y="32.89" width="47.97" height="10.04" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feColorMatrix in="SourceAlpha" result="hardAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" />
+      <feOffset dy="2" />
+      <feGaussianBlur stdDeviation="0.5" />
+      <feColorMatrix values="0 0 0 0 0.239216 0 0 0 0 0.188235 0 0 0 0 0.160784 0 0 0 0.2 0" />
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow_3617_13511" />
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow_3617_13511" result="shape" />
+    </filter>
+    <radialGradient id="paint0_radial_3617_13511" cx="0" cy="0" r="1" gradientTransform="translate(42.5 36.5) rotate(90) scale(60.5 127.7)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F4EF" offset="0" />
+      <stop stop-color="#E7E1D8" offset=".4736" />
+      <stop stop-color="#D1C9C0" offset="1" />
+    </radialGradient>
+    <linearGradient id="paint1_linear_3617_13511" x1="42.5" x2="42.5" y1="34.62" y2="37.85" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#817E7D" offset="0" />
+      <stop stop-color="#FCFCFC" offset=".2408" />
+      <stop stop-color="#FCFCFC" offset=".3848" />
+      <stop stop-color="#4E4C4C" offset=".5456" />
+      <stop stop-color="#656262" offset=".7308" />
+      <stop stop-color="#938F8F" offset=".8659" />
+      <stop stop-color="#484545" offset="1" />
+    </linearGradient>
+    <linearGradient id="paint2_linear_3617_13511" x1="23.33" x2="23.33" y1="32.89" y2="39.93" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#434242" offset="0" />
+      <stop stop-color="#252525" offset=".343" />
+      <stop stop-color="#171717" offset=".6352" />
+      <stop stop-color="#171717" offset=".8398" />
+      <stop stop-color="#282828" offset="1" />
+    </linearGradient>
+    <linearGradient id="paint3_linear_3617_13511" x1="61.12" x2="61.12" y1="32.89" y2="39.93" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#434242" offset="0" />
+      <stop stop-color="#252525" offset=".343" />
+      <stop stop-color="#171717" offset=".6352" />
+      <stop stop-color="#171717" offset=".8398" />
+      <stop stop-color="#282828" offset="1" />
+    </linearGradient>
+  </defs>
+  <rect y="34.62" width="85" height="3.23" fill="url(#paint1_linear_3617_13511)" />
+  <g filter="url(#filter0_d_3617_13511)">
+    <path d="m20.24 36.18c0-1.84 0-2.75 0.75-3.12 0.33-0.17 0.77-0.17 1.99-0.17h0.69c1.23 0 1.79 0 2.27 0.48 0.43 0.43 0.43 1.25 0.43 2.93v0.22c0 1.68 0 2.34-0.49 2.87-0.48 0.54-1.11 0.54-2.51 0.54-1.54 0-2.22 0-2.71-0.56-0.42-0.5-0.42-1.44-0.42-3.19z" fill="url(#paint2_linear_3617_13511)" />
+    <path d="m58.04 36.18c0-1.84 0-2.75 0.65-3.12 0.29-0.17 0.68-0.17 1.76-0.17h0.89c1.25 0 1.9 0 2.39 0.48 0.46 0.44 0.46 1.25 0.46 2.93v0.22c0 1.68 0 2.38-0.51 2.91-0.5 0.51-1.17 0.5-2.6 0.5-1.56 0-2.22 0.03-2.71-0.57-0.33-0.44-0.33-1.43-0.33-3.18z" fill="url(#paint3_linear_3617_13511)" />
+  </g>
+</svg>
