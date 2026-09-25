@@ -4,15 +4,18 @@
 // lever, the demo and the selftest all end up in apply(op) — so there is exactly one place that
 // edits the text, and the demo cannot drift away from what a real keystroke does.
 //
-// The document state lives here, in memory, for M3: { doc, text, layout, cursor, bellLine, busy }.
-// M4 hands `onChange` to store.js for autosave and gives `state.doc` a real id.
+// The document state lives here: { doc, text, layout, cursor, bellLine, busy }. Since M4 `doc` is
+// a real document from store.js (id, title, text) and `load(doc)` is how a sheet is opened;
+// `onChange` is the seam autosave hangs on.
 import { COLS, BELL_COL, LPP, TAB } from './config.js';
 import { layout } from './layout.js';
 import { keyEl, pressKey, fireBar, vibrate, spinSpools, moveCarriage, movePaper, leverPull, bump } from './machine.js';
 import { S } from './sound.js';
+import { SCRATCH_ID } from './store.js';
 
 // Pull-away and feed-in each take this long: 900 ms for the whole page turn (plan §5.5).
 const PAGE_MS = 450;
+const TURN_MS = PAGE_MS * 2;   // the whole page turn, and the feed when a sheet is opened
 
 // The prototype's shifted table (reference/typewriter-original.html line 166).
 const SHIFTED = { '!': '1', '"': '2', '#': '3', '$': '4', '%': '5', '_': '6', '&': '7', "'": '8', '(': '9', ')': '0', '*': '-', ':': ';', '?': '/' };
@@ -31,7 +34,7 @@ const retCount = col => Math.max(3, Math.round(col / 5));
  */
 export function createTypist({ capture, sheet, onChange, onUserInput, bell = true } = {}) {
   const state = {
-    doc: { id: 'scratch', text: '' },
+    doc: { id: SCRATCH_ID, text: '' },
     text: '',
     layout: layout('', COLS),
     cursor: { line: 0, col: 0 },
@@ -127,8 +130,26 @@ export function createTypist({ capture, sheet, onChange, onUserInput, bell = tru
     onChange?.(state);
   }
 
-  /** A blank sheet: used by "Roll in a fresh sheet" (M4 will make it a new document). */
+  /**
+   * Open a document: its text, its last page, the carriage at the cursor (plan §8 M4).
+   * `feed` plays the fresh-sheet feed; switching sheets without it just lands on the page.
+   */
+  function load(doc, { feed = true } = {}) {
+    state.doc = doc || { id: SCRATCH_ID, text: '' };
+    state.text = state.doc.text || '';
+    state.layout = layout(state.text, COLS);
+    state.cursor = state.layout.cursor;
+    state.bellLine = state.cursor.line;      // no bell for a margin already passed
+    state.busy = false;                      // a sheet pulled out of the machine freezes it; opening one thaws it
+    settle();
+    moveCarriage(state.cursor.col, { ret: true });
+    if (feed && !reducedMotion()) sheet.feedIn(lineOnPage(), TURN_MS);
+    else movePaper(lineOnPage());
+  }
+
+  /** A blank sheet on the same document. Used by the selftest's clean-sheet step. */
   function reset() {
+    if (state.doc) state.doc.text = '';
     state.text = '';
     state.layout = layout('', COLS);
     state.cursor = state.layout.cursor;
@@ -175,5 +196,5 @@ export function createTypist({ capture, sheet, onChange, onUserInput, bell = tru
     });
   }
 
-  return { state, apply, reset, focus, keyFor };
+  return { state, apply, load, reset, focus, keyFor };
 }

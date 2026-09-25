@@ -34,9 +34,9 @@ npm run smoke             # headless-Chromium self test (from M3)
 
 Useful URLs while the app runs:
 
-- `http://localhost:8124/?machine=orbit#fast` — boot a specific machine (`wayfarer`, `orbit`, `halcyon`; the Halcyon is the default). `#fast` types the demo letter at 50× speed.
-- `http://localhost:8124/?selftest=1` — run the browser-side assertions (word wrap, backspace, the page turn) and write the verdict to `<html data-selftest="pass|fail: <step>">`. `npm run smoke` is this, headless.
-- `http://localhost:8124/?debug=art` — outlines every art layer and key, marks the strike point and spool centres, and prints the pointer position in stage coordinates. The demo is disabled.
+- `http://localhost:8124/?machine=orbit#fast` — boot a specific machine (`wayfarer`, `orbit`, `halcyon`; the Halcyon is the default). `#fast` types the first-run demo letter at 50× speed (the demo itself is M9's; until then the app opens your last sheet).
+- `http://localhost:8124/?selftest=1` — run the browser-side assertions (word wrap, backspace, the page turn, and the document store) and write the verdict to `<html data-selftest="pass|fail: <step>">`. `npm run smoke` is this, headless, on an in-memory store.
+- `http://localhost:8124/?debug=art` — outlines every art layer and key, marks the strike point and spool centres, and prints the pointer position in stage coordinates. The demo is off and the sheet stays blank, so the composition holds still.
 - `http://localhost:8124/?grid` — a 20 px stage grid over the machine, for tuning manifest numbers.
 
 When the captain drops final art in `site/art/machines/<id>/<name>.svg` it is picked up with no
@@ -70,11 +70,25 @@ on-screen keys, the spacebar, the return lever, the demo and the selftest all ca
 document id, so nothing already on the page ever moves), `sheet.js` renders the current page,
 and `demo.js` types the first-run letter through the same `apply`.
 
+## Sheets
+
+Every sheet you type on is a document in `site/src/store.js`, kept in `localStorage` under
+`halcyon:v1:*` (`doc:<id>`, `index`, `settings`). Typing autosaves 400 ms after you stop, and
+again when the tab is hidden or closed, so a reload comes back to the same text, the same page
+and the same column. The **Folio** button (or the drawer's rows) opens the list of sheets: open
+one, rename it in place — the header title renames too — or throw one away behind a confirm
+dialog. "New sheet" rolls a fresh one in.
+
+`store.js` is pure and storage is injected: `localStorage` in the browser, a Map shim in
+`tests/store.test.js` and in `?selftest=1`. A storage failure is reported, never thrown — a full
+`localStorage` says so under the title instead of losing the text.
+
 ## Layout
 
 ```
 site/          deploy root (index.html, styles/, src/, art/)
   art/         placeholder/ (the fallback set) and machines/<id>/ (manifest.js + final art)
+  src/ui/      folio.js (the sheet drawer); more panels arrive with later milestones
 reference/     the original prototype, read-only
 scripts/       serve.mjs (dev server), shot.mjs (screenshots), smoke.mjs (self test),
                art-check.mjs, chrome.mjs (finding a browser)

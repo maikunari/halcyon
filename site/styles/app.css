@@ -80,4 +80,34 @@ button:hover{background:rgba(216,180,106,.2)}
 #read .holder{position:relative;transform-origin:50% 50%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 #read .sheet{position:relative;left:0;top:0;transform:none!important;box-shadow:0 30px 60px rgba(0,0,0,.6)}
 #read button{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(20,12,8,.8)}
-@media (max-width:700px){.envelope,.pencil,.ring{display:none}header{max-width:calc(100vw - 190px);left:16px;top:16px}header h1{font-size:20px}#hint{font-size:11.5px}header p{display:none}.ctl{right:16px;top:16px;flex-direction:column;align-items:flex-end}button{padding:9px 12px;font-size:11px}}
+
+/* the Folio: the left drawer of sheets, the header title and the throw-away dialog (M4) */
+#doctitle{display:block;margin-top:12px;max-width:100%;padding:0 0 3px;background:none;border:0;border-bottom:1px dashed rgba(216,180,106,.5);border-radius:0;font:16px/1.3 'Special Elite',monospace;letter-spacing:.02em;text-transform:none;color:var(--cream);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:none;cursor:text}
+#doctitle:hover{background:none;border-bottom-color:var(--gold);color:#fff}
+#folio{position:fixed;left:0;top:0;bottom:0;width:340px;max-width:86vw;z-index:12;display:flex;flex-direction:column;padding:20px 18px;overflow:hidden;background:linear-gradient(180deg,rgba(26,16,10,.97),rgba(16,10,6,.97));border-right:1px solid rgba(216,180,106,.35);box-shadow:14px 0 44px rgba(0,0,0,.6);transform:translateX(-102%);transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+#folio.on{transform:none}
+#folio:focus{outline:0}
+.folio-top{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(216,180,106,.22)}
+.folio-top h2{margin-right:auto;font:400 20px/1 'Poiret One',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.folio-top button{padding:8px 12px;font-size:11px}
+#folio-list{flex:1;margin:0 -4px;padding:8px 4px 20px;list-style:none;overflow-y:auto}
+.folio-row{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:8px;border-bottom:1px solid rgba(239,228,204,.08)}
+.folio-row.current{background:rgba(216,180,106,.14);box-shadow:inset 2px 0 0 var(--gold)}
+.folio-open{flex:1;min-width:0;display:block;padding:0;background:none;border:0;border-radius:0;font-weight:400;letter-spacing:0;text-transform:none;text-align:left;backdrop-filter:none}
+.folio-open:hover{background:none}
+.folio-title{display:block;font:15px/1.3 'Special Elite',monospace;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folio-meta{display:block;margin-top:3px;font:11.5px/1.3 'Special Elite',monospace;color:rgba(239,228,204,.55)}
+.folio-acts{display:flex;flex-direction:column;gap:4px;opacity:.5;transition:opacity .2s}
+.folio-row:hover .folio-acts,.folio-row:focus-within .folio-acts{opacity:1}
+.folio-act{padding:5px 8px;font-size:10px;letter-spacing:.08em;border-color:rgba(216,180,106,.35)}
+.folio-act.danger{border-color:rgba(160,28,36,.7);color:#f2cdcd}
+#folio-empty{margin-top:26px;font:13px/1.5 'Special Elite',monospace;text-align:center;color:rgba(239,228,204,.6)}
+#folio-scrim{position:fixed;inset:0;z-index:11;background:rgba(8,5,3,.42)}
+#folio-scrim[hidden]{display:none}
+.rename{width:100%;padding:3px 6px;font:15px/1.3 'Special Elite',monospace;color:var(--ink);background:#f7f0df;border:1px solid var(--gold);border-radius:4px;-webkit-user-select:text;user-select:text}
+#folio-confirm{max-width:min(430px,88vw);padding:22px 24px;border:1px solid rgba(216,180,106,.6);border-radius:10px;background:linear-gradient(180deg,#241610,#180e08);color:var(--cream);box-shadow:0 30px 70px rgba(0,0,0,.7)}
+#folio-confirm::backdrop{background:rgba(6,3,2,.68)}
+#folio-confirm p{font:14px/1.6 'Special Elite',monospace}
+#folio-confirm form{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+#folio-confirm .danger{border-color:rgba(160,28,36,.75);color:#f2cdcd}
+@media (max-width:700px){.envelope,.pencil,.ring{display:none}header{max-width:calc(100vw - 190px);left:16px;top:16px}header h1{font-size:20px}#doctitle{font-size:13px;margin-top:8px}#hint{font-size:11.5px}header p{display:none}.ctl{right:16px;top:16px;flex-direction:column;align-items:flex-end}button{padding:9px 12px;font-size:11px}#folio{width:100vw;max-width:100vw;padding:16px 14px}}
