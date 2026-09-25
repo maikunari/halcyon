@@ -35,6 +35,7 @@ npm run smoke             # headless-Chromium self test (from M3)
 Useful URLs while the app runs:
 
 - `http://localhost:8124/?machine=orbit#fast` — boot a specific machine (`wayfarer`, `orbit`, `halcyon`; the Halcyon is the default). `#fast` types the demo letter at 50× speed.
+- `http://localhost:8124/?selftest=1` — run the browser-side assertions (word wrap, backspace, the page turn) and write the verdict to `<html data-selftest="pass|fail: <step>">`. `npm run smoke` is this, headless.
 - `http://localhost:8124/?debug=art` — outlines every art layer and key, marks the strike point and spool centres, and prints the pointer position in stage coordinates. The demo is disabled.
 - `http://localhost:8124/?grid` — a 20 px stage grid over the machine, for tuning manifest numbers.
 
@@ -58,14 +59,26 @@ The deploy root is `site/`. Publish that folder to any static host — no build 
 server-side code. All URLs inside `site/` are relative (never leading `/`), so it also works
 from a sub-path such as a GitHub Pages project site.
 
+## Typing
+
+`site/src/typist.js` owns the text, the cursor and every edit. The hidden `<textarea id="capture">`
+is the only door real typing comes through (`beforeinput` / `compositionend` / `paste`); the
+on-screen keys, the spacebar, the return lever, the demo and the selftest all call
+`typist.apply(op)` as well, so there is exactly one code path that changes the document.
+
+`layout.js` wraps the text, `jitter.js` gives each glyph its fixed wobble (keyed off the
+document id, so nothing already on the page ever moves), `sheet.js` renders the current page,
+and `demo.js` types the first-run letter through the same `apply`.
+
 ## Layout
 
 ```
 site/          deploy root (index.html, styles/, src/, art/)
   art/         placeholder/ (the fallback set) and machines/<id>/ (manifest.js + final art)
 reference/     the original prototype, read-only
-scripts/       serve.mjs (dev server), shot.mjs (screenshots), art-check.mjs, smoke.mjs
-  tests/         node --test suites for the pure modules
+scripts/       serve.mjs (dev server), shot.mjs (screenshots), smoke.mjs (self test),
+               art-check.mjs, chrome.mjs (finding a browser)
+tests/         node --test suites for the pure modules
   docs/          reference screenshots
 ```
 
