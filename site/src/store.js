@@ -8,6 +8,7 @@ import { KEY_PREFIX } from './config.js';
 import { autoTitle, countWords } from './words.js';
 import { DEFAULT_MACHINE } from '../art/machines/index.js';
 import { DEFAULT_DESK } from '../art/desks/index.js';
+import { DEFAULT_COLOUR } from './config.js';
 
 export const DOC_KEY = id => `${KEY_PREFIX}doc:${id}`;
 export const INDEX_KEY = `${KEY_PREFIX}index`;
@@ -17,7 +18,7 @@ export const SETTINGS_KEY = `${KEY_PREFIX}settings`;
 // until they choose otherwise. Both are just ids; nothing here knows what a manifest is.
 export const DEFAULT_SETTINGS = {
   sound: true, volume: 0.7, bell: true, motion: 'system', seenDemo: false,
-  machine: DEFAULT_MACHINE, desk: DEFAULT_DESK,
+  machine: DEFAULT_MACHINE, desk: DEFAULT_DESK, ribbon: DEFAULT_COLOUR,
 };
 
 export const UNTITLED = 'Untitled sheet';
@@ -95,6 +96,7 @@ export function createStore(storage, { now = () => Date.now(), makeId } = {}) {
       title: title ?? autoTitle(text),
       titleAuto: title === undefined,
       text,
+      colours: Array(text.length).fill(DEFAULT_COLOUR),
       created: now(),
       updated: now(),
     };
@@ -109,7 +111,12 @@ export function createStore(storage, { now = () => Date.now(), makeId } = {}) {
   function getDoc(id) {
     if (!id) return null;
     const doc = readJSON(DOC_KEY(id), null);
-    return doc && doc.id ? doc : null;
+    if (!doc || !doc.id) return null;
+    // Backward compat: documents saved before the ribbon feature have no colours array.
+    if (!Array.isArray(doc.colours) || doc.colours.length !== doc.text.length) {
+      doc.colours = Array(doc.text.length).fill(DEFAULT_COLOUR);
+    }
+    return doc;
   }
 
   /**

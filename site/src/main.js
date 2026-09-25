@@ -10,11 +10,11 @@
 // the Folio (./ui/folio.js) and it is reopened on the page and column you left it at.
 // This file only wires them together: the pickers (./ui/settings.js), the desk (./ui/desk.js) and
 // the machine swap included.
-import { TAB, SAVE_DEBOUNCE_MS, KEY_PREFIX, LPP } from './config.js';
+import { TAB, SAVE_DEBOUNCE_MS, KEY_PREFIX, LPP, DEFAULT_COLOUR } from './config.js';
 import { wake, S, isAwake, isSoundOn, toggleSound, setSoundOn, setVolume } from './sound.js';
 import { MACHINES, DEFAULT_MACHINE } from '../art/machines/index.js';
 import { DEFAULT_DESK, DESKS } from '../art/desks/index.js';
-import { buildMachine, pressKey, moveCarriage, movePaper, bump } from './machine.js';
+import { buildMachine, pressKey, moveCarriage, movePaper, bump, ribbon as machineRibbon } from './machine.js';
 import { initSheet } from './sheet.js';
 import { createTypist } from './typist.js';
 import { createDemo } from './demo.js';
@@ -86,14 +86,35 @@ const typist = createTypist({
   capture: $('capture'),
   sheet,
   bell: settings.bell,
+  ribbon: settings.ribbon || DEFAULT_COLOUR,
   onUserInput: () => demo.stop(),   // a human keystroke ends the performance
   onChange: () => {
     const doc = typist.state.doc;
-    if (doc) doc.text = typist.state.text;   // the document is the truth the store writes
+    if (doc) { doc.text = typist.state.text; doc.colours = typist.state.colours; }
     scheduleSave();
   },
 });
 const demo = createDemo({ typist, hint: $('hint'), fast: FAST });
+
+/* ---------- ribbon colour ---------- */
+function setRibbonUI(colour) {
+  const btn = $('ribbon');
+  btn.textContent = colour === 'red' ? 'Ribbon: Red' : 'Ribbon: Black';
+  btn.classList.toggle('red', colour === 'red');
+  machineRibbon(colour === 'red');
+  typist.setRibbon(colour);
+}
+
+function toggleRibbon() {
+  const colour = typist.toggleRibbon();
+  setRibbonUI(colour);
+  store.saveSettings({ ribbon: colour });
+  typist.focus();
+}
+
+// Initialise the ribbon to the stored setting
+setRibbonUI(typist.state.ribbon);
+$('ribbon').onclick = e => { e.stopPropagation(); wake(); toggleRibbon(); };
 
 /* ---------- autosave ---------- */
 // Every keystroke lands in the document in memory; the store is written once the typing pauses,
@@ -170,7 +191,7 @@ function deleteDoc(id) {
 const folio = createFolio({
   store,
   els: { drawer: $('folio'), list: $('folio-list'), empty: $('folio-empty'), scrim: $('folio-scrim'), confirm: $('folio-confirm'), title: $('doctitle') },
-  onOpen: id => { const doc = store.getDoc(id); if (doc) { openDoc(doc); folio.close(); } },
+  onOpen: id => { const doc = store.getDoc(id); if (doc) { showReadView(doc); folio.close(); } },
   onNew: () => { newSheet(); folio.close(); },
   onRename: renameDoc,
   onDelete: deleteDoc,
@@ -248,9 +269,70 @@ function setDesk(id) {
   store.saveSettings({ desk: id });
 }
 
-/* ---------- the Folio, a new sheet, and pulling the sheet out ---------- */
+/* ---------- the Folio, a new sheet, and the read view ---------- */
 $('sheets').onclick = e => { e.stopPropagation(); wake(); folio.toggle(); };
 $('new').onclick = e => { e.stopPropagation(); wake(); newSheet(); typist.focus(); };
+
+let readDoc = null;  // the doc shown in #read (null when the current sheet was pulled)
+
+/** Show a document in the read-only sheet view (from the folio). */
+function showReadView(doc) {
+  flushSave();
+  readDoc = doc;
+  const sheetDiv = sheet.renderReadView(doc.text, doc.colours || [], doc.id);
+  const h = $('holder');
+  h.replaceChildren(sheetDiv);
+  $('putback').hidden = false;
+  const sc = Math.min(1, (innerHeight - 110) / Math.max(840, parseInt(sheetDiv.style.height) || 840), (innerWidth - 32) / 600);
+  h.style.transform = `translateY(40px) scale(${sc * .9}) rotate(-4deg)`;
+  $('read').classList.add('on');
+  requestAnimationFrame(() => requestAnimationFrame(() => { h.style.transform = `translateY(-24px) scale(${sc}) rotate(-1.2deg)`; }));
+}
+
+/** Put the sheet shown in #read back into the typewriter. */
+function putBack() {
+  const doc = readDoc;
+  $('read').classList.remove('on');
+  readDoc = null;
+  if (doc) {
+    // A folio sheet: load it into the machine.
+    // If it's already the current sheet, just wake it (the read view is a preview).
+    if (typist.state.doc && typist.state.doc.id === doc.id) {
+      typist.state.busy = false;
+      sheet.render(typist.state);
+      movePaper(typist.state.cursor.line % LPP);
+      moveCarriage(typist.state.cursor.col, { ret: true });
+    } else {
+      openDoc(doc, { feed: true });
+    }
+    folio.render();
+  }
+  typist.focus();
+}
+
+/** Close the read view and keep typing on the current sheet. */
+function closeRead() {
+  // If the current sheet was pulled up, feed it back in.
+  if (!readDoc) {
+    typist.state.busy = false;
+    sheet.feedIn(typist.state.cursor.line % LPP, 450);
+    moveCarriage(typist.state.cursor.col, { ret: true });
+  }
+  $('read').classList.remove('on');
+  readDoc = null;
+  $('putback').hidden = true;
+  typist.focus();
+}
+
+$('putback').onclick = () => { wake(); putBack(); };
+$('read-close').onclick = () => { wake(); closeRead(); };
+
+// Escape closes the read view
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('read').classList.contains('on') && !folio.isOpen()) {
+    closeRead();
+  }
+});
 
 $('pull').onclick = e => {
   e.stopPropagation();
@@ -258,14 +340,16 @@ $('pull').onclick = e => {
   wake(); typist.focus(); demo.stop();
   typist.state.busy = true;
   S.zip();
+  readDoc = null;
+  $('putback').hidden = true;
   const paper = sheet.el;
   const copy = paper.cloneNode(true);
   copy.removeAttribute('id');
-  for (const el of copy.querySelectorAll('[id]')) el.removeAttribute('id');   // no duplicate ids on the page
+  for (const el of copy.querySelectorAll('[id]')) el.removeAttribute('id');
   copy.className = 'sheet';
   paper.classList.add('pull');
   paper.style.transform = 'translateY(-1500px)';
-  const turning = setInterval(bump, 90);      // the platen turning: its knurled knobs are art now
+  const turning = setInterval(bump, 90);
   setTimeout(() => {
     clearInterval(turning);
     const h = $('holder');
@@ -276,8 +360,6 @@ $('pull').onclick = e => {
     requestAnimationFrame(() => requestAnimationFrame(() => { h.style.transform = `translateY(-24px) scale(${sc}) rotate(-1.2deg)`; }));
   }, 1000);
 };
-
-$('fresh').onclick = () => { newSheet(); typist.focus(); };
 
 /* ---------- boot ---------- */
 // The sheet you had open is the sheet you get back; with no sheets at all, a clean one.
