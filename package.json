@@ -1,0 +1,1 @@
+{"name":"halcyon","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"start":"node scripts/serve.mjs","test":"node --test tests/*.test.js","smoke":"node scripts/smoke.mjs","shot":"node scripts/shot.mjs","art:check":"node scripts/art-check.mjs"}}
