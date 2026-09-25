@@ -1,4 +1,4 @@
-// ?selftest=1: the browser-side assertions `npm run smoke` reads out of the DOM (plan §8 M3).
+// ?selftest=1: the browser-side assertions `npm run smoke` reads out of the DOM (plan §8 M3/M4).
 // Dynamically imported by main.js, so a normal load never pays for it.
 //
 // Every step types through typist.apply — the same door a keystroke uses — and waits 50 ms so
@@ -12,8 +12,8 @@ const eq = (actual, expected, what) => {
   if (actual !== expected) throw new Error(`${what}: expected ${expected}, got ${actual}`);
 };
 
-/** @param {{typist: object}} deps */
-export async function run({ typist }) {
+/** @param {{typist: object, store: object, openDoc: Function, save: Function, deleteDoc: Function}} deps */
+export async function run({ typist, store, openDoc, save, deleteDoc }) {
   const root = document.documentElement;
   const txt = document.getElementById('txt');
   const glyphs = () => txt.querySelectorAll('i').length;
@@ -42,6 +42,41 @@ export async function run({ typist }) {
       await typist.apply({ type: 'paste', data: 'line\n'.repeat(30) });
       eq(Math.floor(typist.state.cursor.line / LPP), 1, `line ${typist.state.cursor.line} is on page 2`);
       if (linesOnPage() > LPP) throw new Error(`#txt shows ${linesOnPage()} lines, more than ${LPP}`);
+    }],
+
+    // M4: documents, autosave, and coming back to a sheet where you left it.
+    ['documents', async () => {
+      const boot = typist.state.doc;
+      save();
+      eq(store.getDoc(boot.id).text, typist.state.text, 'autosave put the sheet on the machine into the store');
+      eq(store.getCurrentId(), boot.id, 'the sheet on the machine is the current one');
+
+      const first = store.createDoc({ text: 'The kettle has gone cold.' });
+      openDoc(first, { feed: false });
+      await typist.apply({ type: 'text', data: ' Again.' });
+      save();
+      eq(store.getDoc(first.id).text, 'The kettle has gone cold. Again.', 'the typing reached the store');
+
+      const second = store.createDoc({ text: 'Another sheet entirely.' });
+      openDoc(second, { feed: false });
+      eq(typist.state.text, 'Another sheet entirely.', 'switching sheets loads the other sheet’s text');
+
+      openDoc(store.getDoc(first.id), { feed: false });
+      eq(typist.state.text, 'The kettle has gone cold. Again.', 'coming back finds the first sheet intact');
+      eq(glyphs(), 27, 'the reopened sheet is the one on the paper');
+      eq(Math.floor(typist.state.cursor.line / LPP), 0, 'the cursor is at the end of the reopened sheet');
+      eq(store.listDocs().length, 3, 'three sheets are listed in the folio');
+    }],
+
+    ['throw away', async () => {
+      const gone = typist.state.doc.id;
+      deleteDoc(gone);
+      await wait(60);
+      eq(store.getDoc(gone), null, 'the thrown-away sheet is out of the store');
+      eq(store.listDocs().length, 2, 'the folio is one sheet shorter');
+      if (!typist.state.doc || typist.state.doc.id === gone) throw new Error('another sheet should be on the machine');
+      save();
+      eq(store.getDoc(gone), null, 'a pending autosave cannot write the thrown-away sheet back');
     }],
   ];
 

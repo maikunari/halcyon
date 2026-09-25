@@ -22,11 +22,35 @@
 <textarea id="capture" aria-label="Typewriter input" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
 <header>
   <h1 id="brand">HALCYON Nº 4</h1>
+  <button id="doctitle" title="Rename this sheet">Untitled sheet</button>
   <p>A portable typewriter, a late Wednesday, and a letter that has waited long enough.</p>
-  <div id="hint">It is typing by itself. Click anywhere to hear it.</div>
+  <div id="hint">Your turn. Type anything — Enter returns the carriage, Backspace takes a letter back.</div>
 </header>
-<div class="ctl"><button id="snd">Sound: off</button><button id="pull">Pull the sheet ↑</button></div>
+<div class="ctl">
+  <button id="sheets" aria-haspopup="dialog">Folio</button>
+  <button id="new">New sheet</button>
+  <button id="snd">Sound: off</button>
+  <button id="pull">Pull the sheet ↑</button>
+</div>
 <div id="read"><div class="holder" id="holder"></div><button id="fresh">Roll in a fresh sheet</button></div>
+
+<aside id="folio" aria-label="Your sheets" aria-hidden="true" tabindex="-1">
+  <div class="folio-top">
+    <h2>Folio</h2>
+    <button id="folio-new">New sheet</button>
+    <button id="folio-close" aria-label="Close the folio">Close</button>
+  </div>
+  <ul id="folio-list"></ul>
+  <p id="folio-empty" hidden>No sheets yet. Roll one in.</p>
+</aside>
+<div id="folio-scrim" hidden></div>
+<dialog id="folio-confirm">
+  <p>Throw this sheet away? This can't be undone.</p>
+  <form method="dialog">
+    <button value="keep">Keep it</button>
+    <button value="throw" class="danger">Throw away</button>
+  </form>
+</dialog>
 
 <script type="module" src="src/main.js"></script>
 </body>
