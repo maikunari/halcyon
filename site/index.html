@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
-<div id="desk"><div class="ring"></div><div class="pencil"></div><div class="envelope">M. Laurent<br>c/o the long way round<br>Harbour Street</div></div>
+<div id="desk"></div>
 
 <div id="stage">
   <div id="carriage">
@@ -27,10 +27,13 @@
   <div id="hint">Your turn. Type anything — Enter returns the carriage, Backspace takes a letter back.</div>
 </header>
 <div class="ctl">
-  <button id="sheets" aria-haspopup="dialog">Folio</button>
-  <button id="new">New sheet</button>
-  <button id="snd">Sound: off</button>
-  <button id="pull">Pull the sheet ↑</button>
+  <div class="ctl-row" id="picks"></div>
+  <div class="ctl-row">
+    <button id="sheets" aria-haspopup="dialog">Folio</button>
+    <button id="new">New sheet</button>
+    <button id="snd">Sound: off</button>
+    <button id="pull">Pull the sheet ↑</button>
+  </div>
 </div>
 <div id="read"><div class="holder" id="holder"></div><button id="fresh">Roll in a fresh sheet</button></div>
 

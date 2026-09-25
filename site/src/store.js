@@ -6,12 +6,19 @@
 // returned (`{ ok:false, error:'quota' | 'unknown' }`), never thrown.
 import { KEY_PREFIX } from './config.js';
 import { autoTitle, countWords } from './words.js';
+import { DEFAULT_MACHINE } from '../art/machines/index.js';
+import { DEFAULT_DESK } from '../art/desks/index.js';
 
 export const DOC_KEY = id => `${KEY_PREFIX}doc:${id}`;
 export const INDEX_KEY = `${KEY_PREFIX}index`;
 export const SETTINGS_KEY = `${KEY_PREFIX}settings`;
 
-export const DEFAULT_SETTINGS = { sound: true, volume: 0.7, bell: true, motion: 'system', seenDemo: false };
+// `machine` and `desk` are the writer's picks (art study §5.3): the Halcyon on the walnut desk
+// until they choose otherwise. Both are just ids; nothing here knows what a manifest is.
+export const DEFAULT_SETTINGS = {
+  sound: true, volume: 0.7, bell: true, motion: 'system', seenDemo: false,
+  machine: DEFAULT_MACHINE, desk: DEFAULT_DESK,
+};
 
 export const UNTITLED = 'Untitled sheet';
 export const SCRATCH_ID = 'scratch';   // M3's in-memory sheet: never indexed, never saved

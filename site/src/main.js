@@ -8,33 +8,28 @@
 // to ./sheet.js and the first-run letter to ./demo.js.
 // Since M4 the sheet you are typing on is a document in ./store.js: it autosaves, it is listed in
 // the Folio (./ui/folio.js) and it is reopened on the page and column you left it at.
-// This file only wires them together.
-import { TAB, SAVE_DEBOUNCE_MS, KEY_PREFIX } from './config.js';
+// This file only wires them together: the pickers (./ui/settings.js), the desk (./ui/desk.js) and
+// the machine swap included.
+import { TAB, SAVE_DEBOUNCE_MS, KEY_PREFIX, LPP } from './config.js';
 import { wake, S, isAwake, isSoundOn, toggleSound, setSoundOn, setVolume } from './sound.js';
 import { MACHINES, DEFAULT_MACHINE } from '../art/machines/index.js';
-import { buildMachine, keyEl, pressKey, moveCarriage, movePaper, bump } from './machine.js';
+import { DEFAULT_DESK, DESKS } from '../art/desks/index.js';
+import { buildMachine, pressKey, moveCarriage, movePaper, bump } from './machine.js';
 import { initSheet } from './sheet.js';
 import { createTypist } from './typist.js';
 import { createDemo } from './demo.js';
 import { createStore, memoryStorage, DEMO_ID, SCRATCH_ID } from './store.js';
 import { createFolio } from './ui/folio.js';
+import { createDesk } from './ui/desk.js';
+import { createPickers } from './ui/settings.js';
 
 const $ = id => document.getElementById(id);
 const stage = $('stage');
-
-/* ---------- which machine ---------- */
-// DEFAULT_MACHINE boots. ?machine=<id> overrides it: the hook the screenshots and QA use, and
-// the one M8's settings picker can keep as an override. The manifest is the art contract, so
-// no coordinate lives in this file.
 const Q = new URLSearchParams(location.search);
-const want = Q.get('machine');
-const M = await import(`../art/machines/${MACHINES.some(m => m.id === want) ? want : DEFAULT_MACHINE}/manifest.js`);
-buildMachine(stage, M);
-document.title = M.MACHINE.name;
-$('brand').textContent = M.MACHINE.name.toUpperCase();
-
 const DEBUG = Q.get('debug') === 'art', GRID = Q.has('grid'), SELFTEST = Q.has('selftest'), FAST = location.hash.includes('fast');
-if (DEBUG || GRID) import('./debug.js').then(d => d.initDebug({ stage, manifest: M, debug: DEBUG, grid: GRID }));
+
+const isMachine = id => MACHINES.some(m => m.id === id);
+const isDesk = id => DESKS.some(d => d.id === id);
 
 /* ---------- the documents ---------- */
 // localStorage is the home of every sheet; a browser that refuses it (private mode, blocked
@@ -53,10 +48,28 @@ function openStorage() {
 // ?selftest=1 must never touch the writer's real sheets (plan §8 M3/M4).
 const store = createStore(SELFTEST ? memoryStorage() : openStorage());
 const settings = store.getSettings();
-setSoundOn(settings.sound);
-setVolume(settings.volume);
+
+/* ---------- which machine, which desk ---------- */
+// The pickers own both choices and the store remembers them (art study §5.3). `?machine=<id>` and
+// `?desk=<id>` are the overrides the screenshots and QA use: they win for this load only, and
+// nothing is written back until the writer picks something. The Halcyon and the walnut desk are
+// the defaults, so a fresh browser boots exactly as it did before the pickers existed.
+const wantedMachine = Q.get('machine'), wantedDesk = Q.get('desk');
+const bootMachine = isMachine(wantedMachine) ? wantedMachine : (isMachine(settings.machine) ? settings.machine : DEFAULT_MACHINE);
+const bootDesk = isDesk(wantedDesk) ? wantedDesk : (isDesk(settings.desk) ? settings.desk : DEFAULT_DESK);
+
+let M = await import(`../art/machines/${bootMachine}/manifest.js`);
+buildMachine(stage, M);
+document.title = M.MACHINE.name;
+$('brand').textContent = M.MACHINE.name.toUpperCase();
+
+if (DEBUG || GRID) import('./debug.js').then(d => d.initDebug({ stage, manifest: M, debug: DEBUG, grid: GRID }));
+
+const desk = createDesk($('desk'), { initial: bootDesk });
 
 /* ---------- sound ---------- */
+setSoundOn(settings.sound);
+setVolume(settings.volume);
 function updSnd() { $('snd').textContent = 'Sound: ' + (isAwake() && isSoundOn() ? 'on' : 'off'); }
 function wakeSound() { wake(); updSnd(); }
 addEventListener('pointerdown', wakeSound);
@@ -169,28 +182,71 @@ function fit() { const s = Math.min(1, innerWidth / 835, innerHeight / (M.STAGE.
 fit(); addEventListener('resize', fit);
 
 /* ---------- typing, from the machine's own controls ---------- */
-// Clicking the machine hands the keyboard to the hidden capture, so the soft keyboard opens on
-// a phone. Every control goes through typist.apply: the same door the keyboard uses.
-stage.addEventListener('pointerdown', () => typist.focus());
+// One delegated listener on #stage, so swapping machines needs no re-wiring: the keys, the
+// spacebar and the return lever are all inside it, and every one of them goes through
+// typist.apply — the same door the keyboard uses. Clicking the machine also hands the keyboard to
+// the hidden capture, so the soft keyboard opens on a phone.
+stage.addEventListener('pointerdown', e => {
+  typist.focus();
+  const k = e.target.closest('.key');
+  if (k) {
+    e.preventDefault(); wake();
+    const c = k.dataset.c;
+    if (c === 'return') typist.apply({ type: 'newline' }, { user: true });
+    else if (c === 'back') typist.apply({ type: 'backspace' }, { user: true });
+    else if (c === 'tab') typist.apply({ type: 'text', data: TAB }, { user: true });
+    else if (c === 'shift' || c === 'lock') pressKey(k, 160);
+    else if (c.length === 1) typist.apply({ type: 'text', data: c }, { user: true });
+    return;
+  }
+  if (e.target.closest('.spacebar')) {
+    e.preventDefault(); wake();
+    typist.apply({ type: 'text', data: ' ' }, { user: true });
+    return;
+  }
+  if (e.target.closest('.lever')) {
+    e.preventDefault(); wake();
+    typist.apply({ type: 'newline' }, { user: true });
+  }
+});
 
-$('keys').addEventListener('pointerdown', e => {
-  const k = e.target.closest('.key'); if (!k) return;
-  e.preventDefault(); wake(); typist.focus();
-  const c = k.dataset.c;
-  if (c === 'return') typist.apply({ type: 'newline' }, { user: true });
-  else if (c === 'back') typist.apply({ type: 'backspace' }, { user: true });
-  else if (c === 'tab') typist.apply({ type: 'text', data: TAB }, { user: true });
-  else if (c === 'shift' || c === 'lock') pressKey(k, 160);
-  else if (c.length === 1) typist.apply({ type: 'text', data: c }, { user: true });
+/* ---------- choosing a machine, choosing a desk (art study §5.3) ---------- */
+// Both choices are remembered in the store's settings. A machine swap rebuilds #stage from the
+// other manifest — the same #carriage/#clip/#sheet/#txt nodes stay put, so the sheet, the page and
+// the cursor are exactly where they were; only the machine around them changes. A desk swap only
+// touches #desk.
+const picks = createPickers({
+  host: $('picks'),
+  machine: M.MACHINE.id,
+  desk: desk.id,
+  onMachine: id => setMachine(id),
+  onDesk: id => setDesk(id),
 });
-keyEl.space.addEventListener('pointerdown', e => {
-  e.preventDefault(); wake(); typist.focus();
-  typist.apply({ type: 'text', data: ' ' }, { user: true });
-});
-if (keyEl.lever) keyEl.lever.addEventListener('pointerdown', e => {
-  e.preventDefault(); wake(); typist.focus();
-  typist.apply({ type: 'newline' }, { user: true });
-});
+
+async function setMachine(id) {
+  if (!isMachine(id)) return;
+  picks.setMachine(id);                         // the select shows the truth, whoever asked
+  if (id === M.MACHINE.id) return;
+  flushSave();                                 // the sheet keeps its last keystrokes either way
+  M = await import(`../art/machines/${id}/manifest.js`);
+  buildMachine(stage, M);
+  document.title = M.MACHINE.name;
+  $('brand').textContent = M.MACHINE.name.toUpperCase();
+  fit();                                       // STAGE.h is per machine
+  store.saveSettings({ machine: id });
+  sheet.render(typist.state);                  // the same page of the same document...
+  movePaper(typist.state.cursor.line % LPP);
+  moveCarriage(typist.state.cursor.col, { ret: true });   // ...with the carriage (or element) at the cursor
+  typist.focus();
+}
+
+function setDesk(id) {
+  if (!isDesk(id)) return;
+  picks.setDesk(id);
+  if (id === desk.id) return;
+  desk.set(id);
+  store.saveSettings({ desk: id });
+}
 
 /* ---------- the Folio, a new sheet, and pulling the sheet out ---------- */
 $('sheets').onclick = e => { e.stopPropagation(); wake(); folio.toggle(); };
@@ -241,7 +297,7 @@ if (SELFTEST) {
   // headless: no demo, no sound, and a storage shim (main.js above) that leaves real sheets alone
   setSoundOn(false);
   openDoc(bootDoc(), { feed: false });       // the writer's boot, minus the animation
-  import('./selftest.js').then(m => m.run({ typist, store, openDoc, save: flushSave, deleteDoc }));
+  import('./selftest.js').then(m => m.run({ typist, store, openDoc, save: flushSave, deleteDoc, setMachine, setDesk }));
 } else if (DEBUG || GRID) {
   // art tuning: an empty sheet, so the composition holds still
   typist.load({ id: SCRATCH_ID, text: '' }, { feed: false });

@@ -1,0 +1,345 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72.587" height="73.387" fill="none" viewBox="3.707 1.973 72.587 73.387">
+<!-- SVG created with Arrow, by QuiverAI (https://quiver.ai) -->
+  <defs>
+    <filter id="filter0_d_2354_4136" x="2.939" y="1.986" width="74.12" height="74.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" result="hardAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/>
+      <feOffset dy="2"/>
+      <feGaussianBlur stdDeviation="1"/>
+      <feColorMatrix values="0 0 0 0 0.290196 0 0 0 0 0.211765 0 0 0 0 0.117647 0 0 0 0.4 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow_2354_4136"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow_2354_4136" result="shape"/>
+    </filter>
+    <linearGradient id="paint0_linear_2354_4136" x1="40" x2="40" y1="3.945" y2="69.95" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#242C3A" offset="0"/>
+      <stop stop-color="#13151B" offset=".2209"/>
+      <stop stop-color="#0D0D10" offset=".6649"/>
+      <stop stop-color="#0E0E12" offset=".8676"/>
+      <stop stop-color="#191D24" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear_2354_4136" x1="40.05" x2="40.05" y1="9.674" y2="63.98" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DA491" offset="0"/>
+      <stop stop-color="#648D7A" offset=".3405"/>
+      <stop stop-color="#557F6C" offset=".6731"/>
+      <stop stop-color="#497662" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint2_linear_2354_4136" x1="40.05" x2="40.05" y1="9.674" y2="63.98" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D5A150" offset="0"/>
+      <stop stop-color="#F1D99D" offset=".09025"/>
+      <stop stop-color="#E5C586" offset=".2834"/>
+      <stop stop-color="#BB893E" offset=".5736"/>
+      <stop stop-color="#DCB76F" offset=".7357"/>
+      <stop stop-color="#C6A65D" offset=".8536"/>
+      <stop stop-color="#8F7940" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint3_linear_2354_4136" x1="40.05" x2="40.05" y1="9.674" y2="63.98" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1D78F" offset="0"/>
+      <stop stop-color="#D0A054" offset=".3157"/>
+      <stop stop-color="#A9752F" offset=".6964"/>
+      <stop stop-color="#BF9247" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint4_linear_2354_4136" x1="36.03" x2="32.24" y1="35.76" y2="46.62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#905311" offset="0"/>
+      <stop stop-color="#DEA041" offset=".4865"/>
+      <stop stop-color="#A16017" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint6_linear_2354_4136" x1="29.02" x2="41.4" y1="10.81" y2="30.98" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12475A" offset="0"/>
+      <stop stop-color="#31839B" offset=".3607"/>
+      <stop stop-color="#194C5C" offset=".7012"/>
+      <stop stop-color="#103745" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint7_linear_2354_4136" x1="21.48" x2="32.95" y1="10.35" y2="26.06" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CA8F3B" offset="0"/>
+      <stop stop-color="#FBD795" offset=".4359"/>
+      <stop stop-color="#D3A052" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint8_linear_2354_4136" x1="49.55" x2="51.85" y1="34.81" y2="51.05" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#133D4D" offset="0"/>
+      <stop stop-color="#2B87A2" offset=".3139"/>
+      <stop stop-color="#195265" offset=".5507"/>
+      <stop stop-color="#154657" offset=".8037"/>
+      <stop stop-color="#123B4A" offset="1"/>
+    </linearGradient>
+    <radialGradient id="paint9_radial_2354_4136" cx="0" cy="0" r="1" gradientTransform="translate(49.21 39.23) rotate(136.8) scale(1.321 4.704)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5EB7CC" offset="0"/>
+      <stop stop-color="#216478" stop-opacity="0" offset="1"/>
+    </radialGradient>
+    <radialGradient id="paint10_radial_2354_4136" cx="0" cy="0" r="1" gradientTransform="translate(48.11 42.65) rotate(128.9) scale(3.557 3.608)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFDE8D" offset="0"/>
+      <stop stop-color="#D89C3D" offset="1"/>
+    </radialGradient>
+    <linearGradient id="paint11_linear_2354_4136" x1="48.42" x2="46.64" y1="47.78" y2="50.45" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF6D9" offset="0"/>
+      <stop stop-color="#BE9046" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint12_linear_2354_4136" x1="43" x2="43.97" y1="39.81" y2="44.41" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF2D6" offset="0"/>
+      <stop stop-color="#FBF0D2" offset=".555"/>
+      <stop stop-color="#E9D1A2" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint13_linear_2354_4136" x1="57.02" x2="60.89" y1="51.4" y2="61.72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6C187" offset="0"/>
+      <stop stop-color="#B28A54" offset=".4421"/>
+      <stop stop-color="#7D592F" offset=".7556"/>
+      <stop stop-color="#946734" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint14_linear_2354_4136" x1="16.67" x2="27.62" y1="33.46" y2="36.42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8B56D" offset="0"/>
+      <stop stop-color="#B18544" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint15_linear_2354_4136" x1="13.52" x2="30.25" y1="42.54" y2="42.46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#887D4D" offset="0"/>
+      <stop stop-color="#CBA25D" offset=".1686"/>
+      <stop stop-color="#D6B26E" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint16_linear_2354_4136" x1="17.02" x2="32.75" y1="47.51" y2="45.21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BE9853" offset="0"/>
+      <stop stop-color="#DCBA78" offset=".5366"/>
+      <stop stop-color="#D5B675" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint17_linear_2354_4136" x1="23.27" x2="35.35" y1="53.32" y2="47.31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C09A53" offset="0"/>
+      <stop stop-color="#DAB66F" offset=".5306"/>
+      <stop stop-color="#E2C386" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint18_linear_2354_4136" x1="31.52" x2="38.15" y1="58.31" y2="48.55" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#AF9551" offset="0"/>
+      <stop stop-color="#D2AF69" offset=".4795"/>
+      <stop stop-color="#DBB873" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint19_linear_2354_4136" x1="42.63" x2="41.44" y1="63.1" y2="50.23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#57744E" offset="0"/>
+      <stop stop-color="#C19B58" offset=".4254"/>
+      <stop stop-color="#D0A661" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint20_linear_2354_4136" x1="52.39" x2="45.77" y1="59.68" y2="51.04" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5F754F" offset="0"/>
+      <stop stop-color="#B59656" offset=".4663"/>
+      <stop stop-color="#C6A260" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint21_linear_2354_4136" x1="63.79" x2="56.01" y1="49.5" y2="48.27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#547657" offset="0"/>
+      <stop stop-color="#A7965A" offset=".4746"/>
+      <stop stop-color="#C5A462" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint22_linear_2354_4136" x1="66.82" x2="53.98" y1="40.19" y2="40.85" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#557760" offset="0"/>
+      <stop stop-color="#D2B06B" offset=".2231"/>
+      <stop stop-color="#D2B270" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint23_linear_2354_4136" x1="65.8" x2="49.85" y1="28.93" y2="36.82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#858768" offset="0"/>
+      <stop stop-color="#E6C783" offset=".2142"/>
+      <stop stop-color="#D0AC6A" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint24_linear_2354_4136" x1="60.88" x2="47.02" y1="20.3" y2="34.85" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9A46B" offset="0"/>
+      <stop stop-color="#F8E1A5" offset=".2096"/>
+      <stop stop-color="#E7C888" offset=".5446"/>
+      <stop stop-color="#D2AF70" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint25_linear_2354_4136" x1="52.54" x2="45.15" y1="13.4" y2="30.77" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A6A06D" offset="0"/>
+      <stop stop-color="#F1D99E" offset=".3037"/>
+      <stop stop-color="#E6C788" offset=".6159"/>
+      <stop stop-color="#D6B373" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint26_linear_2354_4136" x1="40.23" x2="40.73" y1="10.14" y2="23.3" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63846A" offset="0"/>
+      <stop stop-color="#E9CE92" offset=".3217"/>
+      <stop stop-color="#EDD499" offset=".7236"/>
+      <stop stop-color="#E7CB91" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint27_linear_2354_4136" x1="30.91" x2="33.53" y1="12.02" y2="16.94" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#858558" offset="0"/>
+      <stop stop-color="#D7BC7F" offset=".7135"/>
+      <stop stop-color="#D8BC80" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint28_linear_2354_4136" x1="40" x2="40" y1="1.986" y2="72.01" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BF8B3B" offset="0"/>
+      <stop stop-color="#764D1B" offset=".2326"/>
+      <stop stop-color="#946A2A" offset=".5288"/>
+      <stop stop-color="#C09140" offset=".7839"/>
+      <stop stop-color="#744A18" offset="1"/>
+    </linearGradient>
+    <radialGradient id="paint29_radial_2354_4136" cx="0" cy="0" r="1" gradientTransform="translate(40 2.764) rotate(90) scale(.7627 8.537)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF9D7" offset="0"/>
+      <stop stop-color="#D0A052" offset=".4568"/>
+      <stop stop-color="#6B4317" offset="1"/>
+    </radialGradient>
+  </defs>
+  
+  <g filter="url(#filter0_d_2354_4136)">
+    <circle cx="40" cy="36.95" r="33" fill="url(#paint0_linear_2354_4136)" stroke="#936625" stroke-width=".5508"/>
+    <circle cx="40.05" cy="36.83" r="27.15" fill="url(#paint1_linear_2354_4136)" stroke="url(#paint2_linear_2354_4136)" stroke-width=".5508"/>
+    <path d="m40.05 9.67c-5.09 0-9.73 1.37-13.63 3.53l0.39 0.36c3.69-1.99 8.14-3.3 13.05-3.45 14.72-0.14 27.2 11.15 27.2 26.58 0 15.44-12.45 26.85-27.01 26.96-14.94 0-27.11-11.89-27.11-26.82 0-7.8 3.03-14.53 7.64-18.98l-0.27-0.27c-4.87 4.72-7.69 11.62-7.69 19.25 0 15.36 12.37 27.27 27.43 27.27 15.18 0 27.37-12.23 27.37-27.41 0-15.88-12.28-27.02-27.37-27.02z" fill="url(#paint3_linear_2354_4136)"/>
+    <path d="m25.19 33.34c3.55 11.52 11.77 16.64 22.35 17.9 2.73 0.41 4.93 1.94 6.37 3.32l1.51 1.63-0.85-4.23c-8.4-6.01-9.21-6.98-9.48-9.76 0.08-1.51-0.07-2.37-0.26-3.14l-1.18-5.16-10.19 0.91-0.92-0.03-3.1 1.35-4.25-2.79z" fill="url(#paint4_linear_2354_4136)" stroke="#B2803C" stroke-width=".2203"/>
+    <path d="m19.68 24.87c-0.29 0.23 0.13 1.67 1.14 2.81 0.82 1.94 2.82 4.35 4.37 5.66 1.1 1.27 2.85 2.65 3.98 2.67 0.9-0.29 2.52-1.37 4.41-1.06-0.56-1.12-2.04-2.33-3.92-3.44-3.26-2.97-7.82-6.13-9.98-6.64z" fill="#1B5260" stroke="#9F6F31" stroke-width=".2537"/>
+    <path d="m21.65 27.63 6.33 3.18" stroke="#AB7832" stroke-width=".1386"/>
+    <path d="m22.8 30.3 6.73 2.43" stroke="#AB7832" stroke-width=".1386"/>
+    <path d="m25.6 33.41 4.6 0.3" stroke="#AB7832" stroke-width=".1386"/>
+    <path d="m22.98 35.99c0.73 1.67 4.13 4.68 6.46 5.38l-1.31-2.45-5.15-2.93z" fill="#9F672D" stroke="#A27033" stroke-width=".2537"/>
+    <path d="m23.35 36.58 4.16 2.27" stroke="#A27033" stroke-width=".2203"/>
+    <path d="m43.75 33.96c-0.14 1.96 0.68 4.05 1.26 5.59 4.31 2.35 6.38 5.4 7.08 7.17 1.44 1.48 2.28 3.12 3.34 4.48 1.56-6.07-0.48-14.48-11.68-17.24z" fill="url(#paint8_linear_2354_4136)" stroke="#D7B779" stroke-width=".2767"/>
+    <path d="m47.43 36.79c2.42 1.47 4.52 4.11 5.36 6.72l-2.37 1.1c-0.91-2.1-2.73-3.75-4.59-4.97l1.6-2.85z" fill="url(#paint9_radial_2354_4136)" opacity=".6"/>
+    <path d="m45.03 39.53c-0.04 1.31 0.12 2.68 0.8 4.42 2.31 1.18 3.75 2.64 5.02 4.14l0.95-1.42c-0.83-3.11-3.71-5.59-6.77-7.14z" fill="url(#paint10_radial_2354_4136)" stroke="#B17B35" stroke-width=".1659"/>
+    <path d="m44.93 46.64c-0.4 1.86 0.97 3.65 3.39 4.44 2.11 0.55 3.94 1.81 5.28 3.09l-1.43-2.67c-1.79-2.48-4.54-4.57-7.24-4.86z" fill="url(#paint11_linear_2354_4136)" stroke="#B27E40" stroke-width=".1516"/>
+    <path d="m40.08 39.09c-0.39 2.24 1.09 4.6 2.56 5.06 1.44 0.29 2.92-0.19 4.11 0.18-0.45-0.98-1.2-2.06-2.36-2.9-1.52-0.88-2.99-1.53-4.31-2.34z" fill="url(#paint12_linear_2354_4136)" stroke="#D6AD6A" stroke-width=".1376"/>
+    <path d="m44.53 44.07c-1.14 0.2-2.13 0.11-2.81-0.14 0.92 1.33 2.37 2.32 3.71 2.59 2.89 0.71 5.09 2.83 6.85 4.66l0.54-0.9c-1.75-2.95-4.6-6.48-8.29-6.21z" fill="#16495E" stroke="#95632E" stroke-width=".1516"/>
+    <path d="m52.33 50.88c-0.35 0.57 0.09 1.65 1.01 2.79 2.18 2.86 6.23 7.41 7.9 8.25-0.59-2.75-4.31-8.4-5.7-10.87-1.13-0.08-2.12-0.19-3.21-0.17z" fill="#AF712D" stroke="#664522" stroke-width=".243"/>
+    <path d="m52.55 50.42c2.5 3.68 6.23 8.89 8.66 11.36-0.52-2.53-4.31-8.29-5.69-10.66-1.03-0.13-1.98-0.38-2.97-0.7z" fill="url(#paint13_linear_2354_4136)" stroke="#73512E" stroke-width=".2193"/>
+    <path d="m52.11 46.59c-0.29 0.37-0.18 1.33 0.28 2.32 0.73 1.31 1.95 2.21 3.16 2.2-0.28-1.85-1.85-3.76-3.44-4.52z" fill="#D08D3D" stroke="#754F27" stroke-width=".2295"/>
+    <circle cx="51.34" cy="46.4" r="1.175" fill="#4E351B"/>
+    <circle cx="51.33" cy="46.43" r="1.027" fill="#050404"/>
+    <circle cx="51.45" cy="46.06" r=".3848" fill="#F2DBA6"/>
+    <path d="m13.41 33.32 12.05 4.07 0.79-1.84-12.06-6.63c-0.41 1.47-0.67 2.91-0.78 4.4z" fill="url(#paint14_linear_2354_4136)"/>
+    <path d="m13.35 40.42c0.1 1.63 0.47 3.16 0.94 4.37l16.03-2.24-1.03-1.42-15.94-0.71z" fill="url(#paint15_linear_2354_4136)"/>
+    <path d="m16.75 50.35c0.68 1.29 1.66 2.48 2.58 3.37l13.6-8.41-1.07-0.96-15.11 6z" fill="url(#paint16_linear_2354_4136)"/>
+    <path d="m23.22 57.69c1.15 0.93 2.38 1.65 3.46 2.18l8.92-12.52-1.05-0.72-11.33 11.06z" fill="url(#paint17_linear_2354_4136)"/>
+    <path d="m31.48 61.97c1.43 0.53 2.83 0.85 3.94 1.02l3.19-14.69-1.21-0.66-5.92 14.33z" fill="url(#paint18_linear_2354_4136)"/>
+    <path d="m40.7 63.62c1.48-0.01 2.87-0.17 3.92-0.36l-2.53-14.14-1.44-0.27 0.05 14.77z" fill="url(#paint19_linear_2354_4136)"/>
+    <path d="m49.54 61.71c1.36-0.49 2.6-1.07 3.52-1.56l-5.92-8.92-2.34-0.34 4.74 10.82z" fill="url(#paint20_linear_2354_4136)"/>
+    <path d="m61.67 52.37c0.96-1.2 1.73-2.43 2.25-3.43l-7.84-3.19-0.03 3.19 5.62 3.43z" fill="url(#paint21_linear_2354_4136)"/>
+    <path d="m66.3 42.47c0.4-1.65 0.54-3.29 0.52-4.65l-13.89 1.57 1.19 2 12.18 1.08z" fill="url(#paint22_linear_2354_4136)"/>
+    <path d="m66.31 30.71c-0.28-1.75-0.94-3.4-1.59-4.49l-15.43 9.93 1.54 1.22 15.48-6.66z" fill="url(#paint23_linear_2354_4136)"/>
+    <path d="m61.12 20.09c-0.93-1.32-2.08-2.42-3.09-3.17l-11.98 17.69 1.27 0.56 13.8-15.08z" fill="url(#paint24_linear_2354_4136)"/>
+    <path d="m52.82 13.21c-1.46-0.79-2.95-1.34-4.09-1.64l-4.21 17.49 0.69 2.87 7.61-18.72z" fill="url(#paint25_linear_2354_4136)"/>
+    <path d="m42.44 10.17c-1.63-0.17-3.23-0.15-4.45-0.03l1.28 11.44 2.92 2.68 0.25-14.09z" fill="url(#paint26_linear_2354_4136)"/>
+    <path d="m32.1 11.72c-1.59 0.47-3.14 1.12-4.36 1.75l5.8 3.67 0.09-0.38-1.53-5.04z" fill="url(#paint27_linear_2354_4136)"/>
+    <ellipse cx="40" cy="37" rx="34.9" ry="35.01" stroke="url(#paint28_linear_2354_4136)" stroke-width=".5508"/>
+    <circle cx="40" cy="2.764" r=".7852" fill="url(#paint29_radial_2354_4136)"/>
+    <circle cx="38.37" cy="2.79" r=".629" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="36.82" cy="2.896" r=".6016" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="35.22" cy="3.047" r=".6123" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="33.68" cy="3.26" r=".6201" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="32.32" cy="3.536" r=".6104" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="30.77" cy="3.935" r=".6104" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="29.05" cy="4.447" r=".6104" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="27.45" cy="5.036" r=".6026" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="25.6" cy="5.795" r=".6123" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="23.85" cy="6.62" r=".6123" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="22.25" cy="7.521" r=".6114" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="20.52" cy="8.602" r=".6084" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="17.87" cy="10.57" r=".5967" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="16.47" cy="11.79" r=".5762" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="14.65" cy="13.54" r=".545" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="13.57" cy="14.83" r=".5401" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="12.49" cy="16.2" r=".5352" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="11.52" cy="17.58" r=".5255" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="10.58" cy="19.11" r=".5215" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="9.738" cy="20.7" r=".5146" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="8.94" cy="22.38" r=".5126" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="8.251" cy="24.2" r=".5126" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="7.693" cy="26.09" r=".5107" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="7.195" cy="27.94" r=".5039" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="6.756" cy="29.88" r=".4962" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="6.35" cy="31.97" r=".4874" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="6.106" cy="34.07" r=".4786" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="5.981" cy="35.76" r=".4707" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="5.973" cy="37.44" r=".46" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="6.055" cy="39.24" r=".4522" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="6.188" cy="41.16" r=".462" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="6.404" cy="43.23" r=".4922" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="6.69" cy="45.22" r=".5205" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="7.066" cy="47.23" r=".5411" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="7.566" cy="49.07" r=".5401" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="8.229" cy="50.93" r=".5352" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="9.027" cy="52.56" r=".5098" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="9.975" cy="54.3" r=".4825" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="11.13" cy="55.87" r=".5107" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="12.31" cy="57.12" r=".5205" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="13.63" cy="58.48" r=".4962" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="14.7" cy="59.77" r=".4795" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="16.14" cy="61.22" r=".5049" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="17.55" cy="62.54" r=".5166" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="19.11" cy="63.79" r=".5205" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="20.43" cy="64.58" r=".5137" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="21.95" cy="65.54" r=".5205" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="23.61" cy="66.52" r=".5126" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="25.44" cy="67.41" r=".5244" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="27.22" cy="68.16" r=".5303" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="29.18" cy="68.82" r=".5411" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="30.87" cy="69.34" r=".5606" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="32.46" cy="69.74" r=".5801" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="34.18" cy="70.12" r=".5928" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="36.03" cy="70.41" r=".5938" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="37.66" cy="70.74" r=".5703" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="38.94" cy="70.88" r=".5625" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="41.63" cy="70.85" r=".5567" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="43.26" cy="70.72" r=".6016" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="44.82" cy="70.52" r=".5684" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="46.43" cy="70.27" r=".5762" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="48.24" cy="69.91" r=".5557" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="50.31" cy="69.36" r=".5616" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="52.21" cy="68.71" r=".5655" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="53.47" cy="68.05" r=".5411" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="55.19" cy="67.24" r=".5293" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="56.85" cy="66.32" r=".5255" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="58.53" cy="65.31" r=".5352" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="60.11" cy="64.21" r=".5362" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="61.44" cy="63.14" r=".5362" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="62.91" cy="61.86" r=".5205" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="64.27" cy="60.59" r=".5196" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="65.52" cy="59.31" r=".5137" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="66.71" cy="57.91" r=".5205" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="67.84" cy="56.41" r=".5126" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="68.96" cy="54.75" r=".5137" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="69.97" cy="53.07" r=".5117" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="70.83" cy="51.24" r=".5215" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="71.61" cy="49.36" r=".5332" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="72.25" cy="47.42" r=".543" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="72.75" cy="45.46" r=".5371" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="73.21" cy="43.42" r=".5332" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="73.55" cy="41.33" r=".5235" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="73.82" cy="39.15" r=".4981" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="73.96" cy="37.36" r=".4756" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="73.99" cy="35.76" r=".458" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="73.89" cy="33.95" r=".4502" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="73.74" cy="32.12" r=".4512" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="73.48" cy="30.33" r=".461" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="73.13" cy="28.32" r=".4815" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="72.68" cy="26.48" r=".4902" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="72.1" cy="24.68" r=".4922" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="71.39" cy="22.9" r=".4854" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="70.57" cy="21.09" r=".4942" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="69.63" cy="19.41" r=".5108" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="68.59" cy="17.88" r=".5147" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="67.45" cy="16.36" r=".5215" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="66.24" cy="14.96" r=".5303" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="64.97" cy="13.61" r=".5332" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="63.54" cy="12.23" r=".5284" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="61.95" cy="10.94" r=".5362" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="60.44" cy="9.838" r=".5332" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="58.78" cy="8.758" r=".5352" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="57.09" cy="7.754" r=".5255" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="55.26" cy="6.836" r=".5215" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="53.54" cy="6.051" r=".5225" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="51.73" cy="5.344" r=".5205" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="49.79" cy="4.691" r=".5342" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="47.74" cy="4.154" r=".5518" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="45.78" cy="3.727" r=".5625" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="44.3" cy="3.469" r=".5635" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="42.46" cy="3.215" r=".5703" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <circle cx="41.55" cy="2.794" r=".5635" fill="#F5E1A2" stroke="#A5722B" stroke-width=".1659"/>
+    <path d="m19.13 9.85c-0.55 0.98-0.14 2.7 1.4 3.83-0.67-0.07-1.13-0.08-1.22 0-0.25 1.39 0.46 3.09 1.84 4.1-0.53-0.1-0.93-0.09-0.95 0.01-0.11 1.35 0.94 3.07 2.62 4.07-0.69-0.22-1.26-0.29-1.29-0.18-0.13 1.41 1.16 3.44 3.2 4.54-0.19 0.02-0.24 0.05-0.23 0.12 0.08 1.51 3.21 3.86 6.1 5.41 1.46 0.86 2.81 2.19 3.7 3.58l4.62 1.14-0.37-2.06c-2.26-1.03-3.57-3.34-3.74-5.1-0.83-1.03-1.13-2.35-0.67-3.08-1.09-1.23-1.39-3.12-0.57-3.66-0.95-1.1-1.3-3.37-0.32-3.74-4.47-3.22-9.59-6.71-14.12-8.98z" fill="url(#paint7_linear_2354_4136)" stroke="#EFE5CE" stroke-width=".2765"/>
+    <path d="m33.14 18.79s-0.25 0.14-0.38 0.38c-0.26 0.85 0.06 2.29 0.79 3.36-0.79 0.7-0.41 2.69 0.63 3.69-0.58 0.79-0.14 2.22 0.69 3.15-0.05 1.76 1.53 4 3.35 4.99 0.23 2.28 1.4 4.38 3.22 5.45 1.64 0.71 2.95 1.5 3.9 2.43-0.04-1.26-0.17-2.46-0.43-3.28-0.81-1.65-1.29-3.62-1.22-5.11l1.36 0.36c0.14-1.64 0.15-3.03-0.12-4.61-0.78-3.95-5.12-7.96-10.35-11.44-5.03-3.42-10.96-7.23-13.61-7.33 4.46 2.88 8.47 5.48 12.17 7.96z" fill="url(#paint6_linear_2354_4136)" stroke="#EDE4CE" stroke-width=".3064"/>
+    <path d="m33.22 18.83c4.62 3.31 10.56 7.67 10.39 12.99-0.05 1.69-0.13 3.04 0.31 4.6" stroke="#D0A558" stroke-width=".1863"/>
+    <path d="m33.58 22.64c2.54 1.79 4.97 3.66 6.84 5.52" stroke="#876744" stroke-width=".1386"/>
+    <path d="m34.14 26.22c2.3 1.28 4.51 2.66 6.4 4.04" stroke="#876744" stroke-width=".1386"/>
+    <path d="m34.86 29.29 5.38 2.92" stroke="#876744" stroke-width=".1386"/>
+    <path d="m36.52 32.75c1.56-0.03 3.03 0.22 4.27 0.69" stroke="#846136" stroke-width=".1102"/>
+    <path d="m38.37 34.34 2.78 1.23" stroke="#846136" stroke-width=".1102"/>
+    <path d="m41.11 36.28c0.74 1.38 1.82 2.54 3.11 3.36" stroke="#846136" stroke-width=".1102"/>
+    <path d="m34.45 35.52 4.47 1.01" stroke="#B8915D" stroke-width=".1517"/>
+    <path d="m29.27 30.47c2.64 0.14 4.95 1.04 6.84 2.4" stroke="#B8915D" stroke-width=".1313"/>
+    <path d="m34.48 35.36c0.82 2.71 3.1 4.58 5.59 4.88" stroke="#A97435" stroke-width=".2159"/>
+    <path d="m21.09 27.67 5.1 2.54" stroke="#A67334" stroke-width=".1517"/>
+    <path d="m20.97 30.35 3.16 1.2" stroke="#A67334" stroke-width=".1135"/>
+    <path d="m19.02 10.07c5.59 3.14 9.93 5.85 13.99 8.68" stroke="#EDE4CE" stroke-width=".2811"/>
+    <path d="m19.4 13.67 13.43 7.86" stroke="#ECE3CD" stroke-width=".2888"/>
+    <path d="m20.71 17.72 12.35 6.7" stroke="#D9CDB2" stroke-width=".2873"/>
+    <path d="m21.89 21.68 11.91 5.7" stroke="#BFA279" stroke-width=".2543"/>
+    <path d="m24.59 26.29 9.99 3.28" stroke="#C5B28F" stroke-width=".2394"/>
+  </g>
+</svg>

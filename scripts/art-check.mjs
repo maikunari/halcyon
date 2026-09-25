@@ -6,11 +6,16 @@
 //   WARN   no viewBox; aspect off the manifest box by >3%; <text>; <image>; >300 KB;
 //          a full-canvas opaque <rect> first ("looks like it has a background")
 //
+// A file that declares preserveAspectRatio="none" was deliberately fitted to its box aspect by
+// scripts/fit-art.mjs (the long strips: platen, paper bail, spacebar), so its viewBox aspect is
+// not compared to the box — that is the one warning the final art sets are allowed to skip.
+//
 // Exit 1 only on ERROR. WARN is expected while the placeholder set is standing in for final art.
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { MACHINES } from '../site/art/machines/index.js';
+import { DESKS } from '../site/art/desks/index.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const artRoot = join(root, 'site/art');
@@ -32,7 +37,7 @@ function parse(svg) {
     const aw = parseFloat(attr(svg, 'width')), ah = parseFloat(attr(svg, 'height'));
     if (aw > 0 && ah > 0) { w = aw; h = ah; from = `width/height ${aw}×${ah}`; }
   }
-  return { w, h, from, hasBox: w > 0 && h > 0 };
+  return { w, h, from, hasBox: w > 0 && h > 0, stretch: /preserveAspectRatio\s*=\s*"none"/i.test(svg) };
 }
 
 // the first drawn element after any <defs>…</defs>, for the "has a background" check
@@ -97,17 +102,17 @@ function check(M, a) {
   if (p.hasBox && a.box) {
     const fileAspect = p.w / p.h, boxAspectN = a.box.w / a.box.h;
     aspect = fileAspect.toFixed(3); boxAspect = boxAspectN.toFixed(3);
-    if (Math.abs(fileAspect - boxAspectN) / boxAspectN > .03) {
+    if (!p.stretch && Math.abs(fileAspect - boxAspectN) / boxAspectN > .03) {
       warn.push(`aspect ${fileAspect.toFixed(2)} vs box ${boxAspectN.toFixed(2)} — suggested h = ${Math.round(a.box.w / fileAspect)} (w ${a.box.w})`);
     }
   } else if (p.hasBox) aspect = (p.w / p.h).toFixed(3);
   if (p.hasBox && hasBackgroundRect(svg, { w: p.w, h: p.h })) warn.push('looks like it has a background; remove it');
 
-  return { where, box: a.box ? `${a.box.w}×${a.box.h}` : '—', viewBox: p.from || '—', aspect, boxAspect,
-    status: warn.length ? 'WARN: ' + warn.join('; ') : 'ok' };
+  return { where, box: a.box ? `${a.box.w}×${a.box.h}` : '—', viewBox: p.from || '—', aspect, boxAspect, stretch: p.stretch,
+    status: warn.length ? 'WARN: ' + warn.join('; ') : (p.stretch && a.box ? 'ok (stretched to the box)' : 'ok') };
 }
 
-let errors = 0, warns = 0, finals = 0, placeholders = 0, total = 0;
+let errors = 0, warns = 0, finals = 0, placeholders = 0, total = 0, deskFinal = 0;
 const pad = (s, n) => String(s).padEnd(n);
 
 for (const entry of MACHINES) {
@@ -122,5 +127,23 @@ for (const entry of MACHINES) {
     console.log(`  ${pad(a.layer, 14)} ${pad(a.name, 18)} ${pad(r.where, 12)} ${pad(r.viewBox, 20)} ${pad(r.aspect, 7)} ${pad(r.box, 9)} ${r.status}`);
   }
 }
-console.log(`\n${total} assets across ${MACHINES.length} machines: ${finals} final, ${placeholders} placeholder, ${warns} warnings, ${errors} errors.`);
+/* ---------- the desks: raster, one WebP per desk (art study §5.5) ---------- */
+console.log(`\nDesks — art/desks/ → the #desk photograph`);
+console.log(`  ${pad('id', 14)} ${pad('file', 18)} ${pad('used', 12)} status`);
+for (const d of DESKS) {
+  const file = join(artRoot, 'desks', `${d.id}.webp`);
+  if (!existsSync(file)) {
+    errors++;
+    console.log(`  ${pad(d.id, 14)} ${pad(`${d.id}.webp`, 18)} ${pad('MISSING', 12)} ERROR: no file`);
+    continue;
+  }
+  const kb = Math.round(statSync(file).size / 1024);
+  deskFinal++;
+  const heavy = kb > 200;
+  if (heavy) warns++;
+  console.log(`  ${pad(d.id, 14)} ${pad(`${d.id}.webp`, 18)} ${pad('final', 12)} ${heavy ? `WARN: ${kb} KB (over 200 KB)` : `ok (${kb} KB)`}`);
+}
+
+console.log(`\n${total} art files across ${MACHINES.length} machines: ${finals} final, ${placeholders} placeholder.`);
+console.log(`${deskFinal}/${DESKS.length} desk images final. ${warns} warnings, ${errors} errors.`);
 process.exit(errors ? 1 : 0);
