@@ -1,8 +1,11 @@
 # Halcyon
 
-A small, fun typewriter-style writing app. The machine is the Halcyon No. 4: a
+A small, fun typewriter-style writing app. The default machine is the Halcyon No. 4: a
 seafoam-enamel typewriter on a walnut desk that types in a real typeface, moves its
-carriage, rings its margin bell, and synthesises every sound with Web Audio.
+carriage, rings its margin bell, and synthesises every sound with Web Audio. Two more
+machines ship alongside it — the 1940s Wayfarer Five and the 1960s Orbit 72 Electric (a
+golf-ball machine: the sheet stays put and the type element travels) — each one a folder of
+art plus a manifest under `site/art/machines/`.
 
 `reference/typewriter-original.html` is the original single-page prototype this app grows
 from. It is kept as a read-only reference: **do not modify it.** `site/index.html` is the
@@ -25,9 +28,19 @@ ES modules do not load over `file://`, so always use `npm start` rather than ope
 
 ```sh
 npm test                  # node --test (pure logic modules)
+npm run art:check         # validates every art file a machine manifest references
 npm run smoke             # headless-Chromium self test (from M3)
-npm run art:check         # validates art files against site/art/manifest.js (from M2)
 ```
+
+Useful URLs while the app runs:
+
+- `http://localhost:8124/?machine=orbit#fast` — boot a specific machine (`wayfarer`, `orbit`, `halcyon`; the Halcyon is the default). `#fast` types the demo letter at 50× speed.
+- `http://localhost:8124/?debug=art` — outlines every art layer and key, marks the strike point and spool centres, and prints the pointer position in stage coordinates. The demo is disabled.
+- `http://localhost:8124/?grid` — a 20 px stage grid over the machine, for tuning manifest numbers.
+
+When the captain drops final art in `site/art/machines/<id>/<name>.svg` it is picked up with no
+code change; align it by editing the numbers in that machine's manifest and checking them with
+`?grid` / `?debug=art`.
 
 Screenshots (needs Chromium or Chrome; `CHROME=/path/to/chrome` overrides the binary):
 
@@ -49,10 +62,11 @@ from a sub-path such as a GitHub Pages project site.
 
 ```
 site/          deploy root (index.html, styles/, src/, art/)
+  art/         placeholder/ (the fallback set) and machines/<id>/ (manifest.js + final art)
 reference/     the original prototype, read-only
-scripts/       serve.mjs (dev server), shot.mjs (screenshots), smoke.mjs, art-check.mjs
-tests/         node --test suites for the pure modules
-docs/          reference screenshots
+scripts/       serve.mjs (dev server), shot.mjs (screenshots), art-check.mjs, smoke.mjs
+  tests/         node --test suites for the pure modules
+  docs/          reference screenshots
 ```
 
 Dev requirements: Node ≥ 20, and Chromium or Chrome for the screenshot and smoke scripts.
