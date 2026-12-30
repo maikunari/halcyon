@@ -1,5 +1,7 @@
 # Halcyon
 
+**Try it live (free, zero account):** https://halcyon-26a.pages.dev/
+
 A small, fun typewriter-style writing app. The default machine is the Halcyon No. 4: a
 seafoam-enamel typewriter on a walnut desk that types in a real typeface, moves its
 carriage, rings its margin bell, and synthesises every sound with Web Audio. Two more
