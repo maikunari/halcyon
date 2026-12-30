@@ -22,6 +22,7 @@ import { createStore, memoryStorage, DEMO_ID, SCRATCH_ID } from './store.js';
 import { createFolio } from './ui/folio.js';
 import { createDesk } from './ui/desk.js';
 import { createPickers } from './ui/settings.js';
+import { slug } from './words.js';
 
 const $ = id => document.getElementById(id);
 const stage = $('stage');
@@ -324,7 +325,23 @@ function closeRead() {
   typist.focus();
 }
 
+/** Download the sheet currently shown in #read as a plain .txt file. */
+function downloadRead() {
+  const doc = readDoc || typist.state.doc;
+  if (!doc) return;
+  const blob = new Blob([doc.text || ''], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${slug(doc.title || 'halcyon-sheet')}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 $('putback').onclick = () => { wake(); putBack(); };
+$('read-download').onclick = () => { wake(); downloadRead(); };
 $('read-close').onclick = () => { wake(); closeRead(); };
 
 // Escape closes the read view
